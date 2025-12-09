@@ -11,7 +11,7 @@ const meta: Meta<typeof PrimaryButton> = {
     variantType: "primary",
     sizeVariant: "medium",
     margin: "0px",
-    padding: "",
+
   },
 
   argTypes: {

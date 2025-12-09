@@ -25,7 +25,7 @@ const PrimaryButton = ({
 
   const sizes: any = {
     small: "10px 22px",
-    medium: "10px 20px",   // UPDATED to match screenshot
+    medium: "10px 20px",   
     large: "18px 40px",
   };
 
@@ -34,12 +34,12 @@ const PrimaryButton = ({
       sx={{
         backgroundColor: colors[variantType],
         padding: padding || sizes[sizeVariant],
-        margin: margin || "16px 0px",     // UPDATED
-        fontSize: "19.47px",               // UPDATED
+        margin: margin || "16px 0px",     
+        fontSize: "19.47px",               
         borderRadius: "8px",
         color: "#FFFFFF",
-        fontFamily: "Roboto, Helvetica, Arial, sans-serif",   // UPDATED
-        textTransform: "none",            // REMOVE Uppercase (to match screenshot)
+        fontFamily: "Roboto, Helvetica, Arial, sans-serif",   
+        textTransform: "none",            
         "&:hover": {
           backgroundColor: colors[variantType],
           opacity: 0.9,

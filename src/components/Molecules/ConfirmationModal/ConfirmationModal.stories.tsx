@@ -10,6 +10,6 @@ export default meta;
 
 export const Default: StoryObj <typeof ConfirmationModal> = {
     args : {
-        show : "Show string"
+        show : true
     }
 }

@@ -1,78 +1,104 @@
 import Button from "../../Atoms/Box/Box";
 import Paragraph from "../../Atoms/Paragraph/Paragraph";
 
-export interface ConfirmationModalProp {
-  show: string;
+interface ConfirmationModalProps {
+  show: boolean;
   onHide: () => void;
   onConfirm: () => void;
 }
 
-const ConfirmationModal: React.FC<ConfirmationModalProp> = ({}) => {
+const ConfirmationModal: React.FC<ConfirmationModalProps> = ({}) => {
   return (
     <>
       <div
         style={{
-          fontFamily:
-            "'Sofia-Pro', 'Campton', 'Helvetica', 'Arial', sans-serif",
+          fontFamily: "'Roboto', 'Helvetica', 'Arial', sans-serif",
           width: "100%",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          backgroundColor : "gray"
+          backgroundColor: "gray",
         }}
       >
         <div
           style={{
-            position : "relative",
-            width: "370px",
+            position: "relative",
+            width: "500px",
             backgroundColor: "#fff",
-            padding: "4px 14px",
+            padding: "",
             borderRadius: "4px",
-            margin : "20px", 
-           
+            margin: "20px",
           }}
         >
-         <div style={{position: "relative", top: "-10px",}}>
+          <div
+            style={{
+              position: "relative",
+              top: "-10px",
+              display: "flex",
+              justifyContent: "space-between",
+              padding :"0px 10px"
+            }}
+          >
             <Paragraph
-            paragraph="Delete Employee Appraise Details"
-            color="rgba(0, 0, 0, 0.87)"
-            fontSize="1.5em"
-            fontWeight = '300'
-          />
-         </div>
+              paragraph="Are you sure?"
+              color="rgba(0, 0, 0, 0.87)"
+              fontSize="1.5em"
+              fontWeight="300"
+            />
+            <span
+              style={{
+                color: "#757575",
+                fontSize: "1.8em",
+                fontWeight: "bold",
+                marginRight: "",
+                marginTop: "15px",
+              }}
+            >
+              &#128937;
+            </span>
+          </div>
 
-          <div style={{position:"relative", top:"-16px" }}>
+          <div
+            style={{
+              position: "relative",
+              top: "-16px",
+              borderTop: "1px solid #bebebeff",
+              borderBottom: "1px solid #bebebeff",
+               padding :"0px 10px"
+            }}
+          >
             <Paragraph
-            paragraph="Are you sure you want to delete this employee?"
-            color="black"
-            fontSize="1rem"
-          />
+              paragraph="You won't be able to revert this!"
+              color="black"
+              fontSize="1rem"
+            />
           </div>
 
           <div
             style={{
               width: "100%",
               display: "flex",
-              justifyContent: "flex-end",
-              marginTop : "20px"
+              justifyContent: "center",
+              padding: "14px 0px",
+              marginLeft: "140px"
             }}
           >
             <Button
               label="Cancel"
-              color="blue"
-              backgroundColor="transparent"
-              border="1px solid blue"
-              borderRadius="4px"
-              padding="6px 16px"
-              margin = "0px 6px 0px 0px"
+              color="#fff"
+              backgroundColor="#757575"
+              border="none"
+              borderRadius="6px"
+              padding="10px"
+              margin="0px 6px 0px 0px"
             />
             <Button
-              label="Submit"
-              backgroundColor="#d32f2f"
+              label="Yes, submit it!"
+              backgroundColor="#1976d2"
               color="white"
-              borderRadius="4px"
+              borderRadius="6px"
               border="none"
-              padding="6px 16px"
+              padding="10px"
             />
           </div>
         </div>

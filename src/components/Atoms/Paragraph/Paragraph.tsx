@@ -1,0 +1,25 @@
+import React from "react";
+
+export interface ParagraphProps {
+    paragraph : string,
+
+    // Css for prop
+    color? : string,
+    fontSize : string,
+    backgroundColor? : string
+    fontWeight? : string
+}
+
+
+const Paragraph : React.FC<ParagraphProps> = ({
+    paragraph, color, fontSize, backgroundColor,fontWeight
+    })=>{
+    return(
+        <>
+        <p style={{color, fontSize,backgroundColor, fontWeight }}
+        >{paragraph}</p>
+        </>
+    )
+}
+
+export default Paragraph;

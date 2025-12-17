@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import HeadingH3 from "../../Atoms/HeadingH3/HeadingH3";
+import HeadingH3 from "../../Atoms/Heading/HeadingH3";
 
 
 const Container = styled.div`

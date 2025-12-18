@@ -18,7 +18,7 @@ function EditEmployee({isEdit = false}) {
                             <IoArrowBack  />
                         </span>
 
-                            <span style={{ width: '100%',fontSize: isSmallScreen ? '1rem' : '1.4em', fontWeight: 'normal', marginLeft: isSmallScreen ? '-54px' : '-44px' }}>
+                            <span style={{ width: '100%',fontSize: isSmallScreen ? '1rem' : '1.5em', fontWeight: 'normal', marginLeft: isSmallScreen ? '-54px' : '-44px' }}>
                                {isEdit ? "Update Employee": "Create Employee"} 
                             </span>
                     </PayslipTop>

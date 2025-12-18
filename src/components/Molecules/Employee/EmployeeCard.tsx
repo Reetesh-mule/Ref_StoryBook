@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Heading from "../../Atoms/Heading/Heading";
+import HeadingH3 from "../../Atoms/HeadingH3/HeadingH3";
 import Paragraph from "../../Atoms/Paragraph/Paragraph";
 import { Delete, Add } from "@mui/icons-material";
 import { Visibility, Edit } from "@mui/icons-material";
@@ -42,7 +42,7 @@ function EmployeeCard() {
     <>
       <CardContainer>
         <Card>
-          <Heading label="121" typeHeading="h3" color="#333" fontSize="1.2rem" margin="0px 0px 10px 0px"/>
+          <HeadingH3 h3Text="121" color="#333" fontSize="1.2rem" margin="0px 0px 10px 0px"/>
           <Paragraph paragraph="Harshal khairnar" fontSize="20px" color="#4a4a4a" margin="8px 0px" fontWeight="bold" />
           <Paragraph paragraph="Full Stack Developer intern" fontSize="14px" color="#888" margin="0px 0px 14px 0px" />
 

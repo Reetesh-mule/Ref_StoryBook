@@ -5,19 +5,18 @@ export interface ParagraphProps {
 
     // Css for prop
     color? : string,
-    fontSize? : string,
+    fontSize : string,
     backgroundColor? : string
-    fontWeight? : string,
-    margin? : string
+    fontWeight? : string
 }
 
 
 const Paragraph : React.FC<ParagraphProps> = ({
-    paragraph, color, fontSize, backgroundColor,fontWeight, margin
+    paragraph, color, fontSize, backgroundColor,fontWeight
     })=>{
     return(
         <>
-        <p style={{color, fontSize,backgroundColor, fontWeight, margin }}
+        <p style={{color, fontSize,backgroundColor, fontWeight }}
         >{paragraph}</p>
         </>
     )

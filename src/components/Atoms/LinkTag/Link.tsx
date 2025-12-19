@@ -5,9 +5,9 @@ export interface LinkProp {
     src : string
 
     // Css for link
-    textDecoration : string,
-    color : string,
-    fontWeight : string
+    textDecoration? : string,
+    color? : string,
+    fontWeight? : string
 }
 
 const Link : React.FC<LinkProp> = ({
@@ -17,7 +17,8 @@ const Link : React.FC<LinkProp> = ({
             <>
             <a href={src} 
                 style={{textDecoration, color, fontWeight}}
-            >{label}</a>
+            >{label}
+            </a>
             </>
         )
 }

@@ -1,23 +1,35 @@
-import styled from 'styled-components';
+import React from "react";
+import { Typography} from "@mui/material";
+import type { TypographyProps } from "@mui/material";
 
-interface HeadingProps {
-  children: React.ReactNode;
+export interface HeadingH1Props {
+  label?: string;
+  typeHeading: TypographyProps["variant"];
+  color? : string,
+  fontSize? : string,
+  fontWeight? : string,
+  fontFamily? : string,
+  fontStyle? : string,
+  margin? : string
 }
 
-const StyledHeading = styled.h1`
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #004687;
-  margin-bottom: 2rem;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-
-  @media (max-width: 600px) {
-    font-size: 2rem;
-  }
-`;
-
-const Heading = ({ children }: HeadingProps) => {
-  return <StyledHeading>{children}</StyledHeading>;
-};
-
-export default Heading;
+const Heading: React.FC<HeadingH1Props> = ({
+  label="forgot password",
+  typeHeading ,
+  color,
+  fontSize,
+  margin,
+}) => {
+  return (
+    <Typography
+      variant={typeHeading}
+      style={{
+        color,
+        fontSize,
+        margin,
+      }}
+    >
+      {label}
+    </Typography>
+  )}
+  export default Heading

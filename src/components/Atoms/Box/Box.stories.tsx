@@ -13,25 +13,3 @@ export const Default: StoryObj<typeof Button> = {
   },
 };
 
-// export const Primary: Story = {
-//   args: {
-//     label: "Click Me",
-//   },
-// };
-
-// export const Secondary: Story = {
-//   args: {
-//     label: "Create User",
-//     backgroundColor : "red",
-//     onClick : ()=> alert("alert"),
-//     size : 'large',
-//   },
-// };
-
-// export const Large : Story={
-//   args : {
-//     label: "Watch",
-//     size : 'medium',
-//   }
-// }
-

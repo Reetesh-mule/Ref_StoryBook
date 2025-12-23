@@ -31,7 +31,5 @@ const Heading: React.FC<HeadingH1Props> = ({
     >
       {label}
     </Typography>
-  );
-};
-
-export default Heading;
+  )}
+  export default Heading

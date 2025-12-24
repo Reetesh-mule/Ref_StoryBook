@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import HeadingH3 from "../../Atoms/Heading/HeadingH3";
+import Heading from "../../Atoms/Heading/Heading";
 
 
 const Container = styled.div`
@@ -104,7 +104,7 @@ const ViewEmployeeDetails = ()=>{
 
             <DetailContainer>
                 <DetailItem>
-                    <HeadingH3 h3Text="Personal Information"/>
+                    <Heading typeHeading="h3" label="Personal Information"/>
                     <p><span className="label">Name:</span><span className="value">Harshal Khairnar</span></p>
                     <p><span className="label">Email:</span><span className="value">harshalkhairnar3@gmailcom</span></p>
                     <p><span className="label">Dob:</span><span className="value">30/02/1204</span></p>
@@ -115,7 +115,7 @@ const ViewEmployeeDetails = ()=>{
                 </DetailItem>
 
                 <DetailItem>
-                    <HeadingH3 h3Text="Contact Information"/>
+                    <Heading typeHeading="h3" label="Contact Information"/>
                     <p><span className="label">Phone:</span><span className="value">01010101010</span></p>
                     <p><span className="label">Emergency Contact:</span><span className="value">01010101010</span></p>
                     <p><span className="label">Emergency Relationship:</span><span className="value">3002120424</span></p>
@@ -125,7 +125,7 @@ const ViewEmployeeDetails = ()=>{
                 </DetailItem>
 
                 <DetailItem>
-                    <HeadingH3 h3Text="Employment Details"/>
+                    <Heading typeHeading="h3" label="Employment Details"/>
                     <p><span className="label">Department:</span><span className="value">IT</span></p>
                     <p><span className="label">Designation:</span><span className="value">Software Developer</span></p>
                     <p><span className="label">Manager:</span><span className="value">Alice Smith</span></p>
@@ -137,7 +137,7 @@ const ViewEmployeeDetails = ()=>{
                 </DetailItem>
 
                 <DetailItem>
-                    <HeadingH3 h3Text="Back Details"/>
+                    <Heading typeHeading="h3" label="Back Details"/>
                     <p><span className="label">Bank Name:</span><span className="value">HDFC Bank India</span></p>
                     <p><span className="label">AccountNumber:</span><span className="value">2532553235343</span></p>
                     <p><span className="label">IFSCCode:</span><span className="value">HDFCN0775</span></p>
@@ -146,7 +146,7 @@ const ViewEmployeeDetails = ()=>{
                 </DetailItem>
 
                 <DetailItem>
-                    <HeadingH3 h3Text="Other Information"/>
+                    <Heading typeHeading="h3" label="Other Information"/>
                     <p><span className="label">PAN Card:</span><span className="value">HDFC564C</span></p>
                     <p><span className="label">Aadhar Card:</span><span className="value">2532553235343</span></p>
                     <p><span className="label">Passport Number:</span><span className="value">HDFCN0775</span></p>
@@ -156,7 +156,7 @@ const ViewEmployeeDetails = ()=>{
                 </DetailItem>
 
                 <DetailItem>
-                    <HeadingH3 h3Text="EducationalDetails"/>
+                    <Heading typeHeading="h3" label="EducationalDetails"/>
                     <p><span className="label">Education:</span><span className="value">HDFC564C</span></p>
                  </DetailItem>
             </DetailContainer>

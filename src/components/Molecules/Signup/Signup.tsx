@@ -16,7 +16,7 @@ import Heading from "../../Atoms/Heading/Heading";
 import TextInput from "../../Atoms/TextInput/TextInput";
 import { IoMdEye, IoMdEyeOff } from "react-icons/io";
 import { useState } from "react";
-import Link from "../../Atoms/LinkTag/Link";
+import Link from "../../Atoms/Link/Link";
 
 function Copyright(props: TypographyProps) {
   return (
@@ -115,7 +115,7 @@ function Signup() {
               </Button>
               <Grid container justifyContent="flex-end">
                 <Grid>
-                  <Link label="Already have an account? Sign In" src="#" />
+                  <Link label="Already have an account? Sign In" href="#" />
                 </Grid>
               </Grid>
             </Box>

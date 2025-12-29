@@ -1,7 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import CakeImage from "../../atoms/CakeImage/CakeImage";
+import CakeImage from "../../Atoms/CakeImage/CakeImage";
 import cake from "../../../assets/cake.png";
 interface BirthdayCardProps {
     name: string;

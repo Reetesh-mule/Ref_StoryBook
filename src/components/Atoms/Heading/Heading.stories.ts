@@ -9,6 +9,6 @@ export default meta;
 
 export const Default : StoryObj<typeof Heading> ={
     args : {
-       
+       label : "This is Heading",
     }
 }

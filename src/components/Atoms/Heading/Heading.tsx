@@ -14,7 +14,7 @@ export interface HeadingH1Props {
 }
 
 const Heading: React.FC<HeadingH1Props> = ({
-  label="forgot password",
+  label,
   typeHeading ,
   color,
   fontSize,

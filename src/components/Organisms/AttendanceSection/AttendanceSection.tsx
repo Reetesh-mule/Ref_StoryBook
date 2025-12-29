@@ -60,7 +60,7 @@ const AttendanceSection = ({
   return (
     <ResponsiveBox>
       <TextContainer>
-        <Heading>{title}</Heading>
+        <Heading typeHeading='h2' label={title} color='#004687' fontSize='2.5rem' fontWeight='bold'/>
         <Text>{description}</Text>
         <FeatureList items={features} />
         <Link label="Learn More" href="#" />

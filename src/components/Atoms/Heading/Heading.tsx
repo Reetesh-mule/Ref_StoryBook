@@ -19,6 +19,7 @@ const Heading: React.FC<HeadingH1Props> = ({
   color,
   fontSize,
   margin,
+  fontWeight
 }) => {
   return (
     <Typography
@@ -27,6 +28,7 @@ const Heading: React.FC<HeadingH1Props> = ({
         color,
         fontSize,
         margin,
+        fontWeight,
       }}
     >
       {label}

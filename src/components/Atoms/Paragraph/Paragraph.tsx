@@ -1,26 +1,20 @@
-import React from "react";
+import { Typography } from "@mui/material";
+import type { TypographyProps } from "@mui/material";
 
-export interface ParagraphProps {
-    paragraph : string,
-
-    // Css for prop
-    color? : string,
-    fontSize? : string,
-    backgroundColor? : string
-    fontWeight? : string,
-    margin? : string
+export interface ParagraphProps extends TypographyProps {
+  label: string;
 }
 
-
-const Paragraph : React.FC<ParagraphProps> = ({
-    paragraph, color, fontSize, backgroundColor,fontWeight, margin
-    })=>{
-    return(
-        <>
-        <p style={{color, fontSize,backgroundColor, fontWeight, margin }}
-        >{paragraph}</p>
-        </>
-    )
-}
+const Paragraph = ({
+  label,
+  variant = "body1",
+  ...rest
+}: ParagraphProps) => {
+  return (
+    <Typography variant={variant} {...rest}>
+      {label}
+    </Typography>
+  );
+};
 
 export default Paragraph;

@@ -1,83 +1,141 @@
-import Button from "../../Atoms/Box/Box";
+import React from "react";
 import Paragraph from "../../Atoms/Paragraph/Paragraph";
+import Button from "../../Atoms/Button/Button";
+import { Box } from "@mui/material";
 
-export interface ConfirmationModalProp {
-  show: string;
-  onHide: () => void;
-  onConfirm: () => void;
+export interface ConfirmationModalProps {
+  /* Visibility */
+  open: boolean;
+
+  /* Text content */
+  title: string;
+  description: string;
+  cancelLabel: string;
+  confirmLabel: string;
+
+  /* Actions */
+  onCancel?: () => void;
+  onConfirm?: () => void;
+
+  /* Styling */
+  overlaySx?: object;
+  containerSx?: object;
+  headerSx?: object;
+  bodySx?: object;
+  footerSx?: object;
+
+  titleSx?: object;
+  descriptionSx?: object;
+
+  cancelButtonSx?: object;
+  confirmButtonSx?: object;
 }
 
-const ConfirmationModal: React.FC<ConfirmationModalProp> = ({}) => {
+ const cancelButtonClicked = ()=>{
+    alert("Cancel button Clicked")
+  }
+
+   const submitButtonClicked = ()=>{
+    alert("Submit button Clicked")
+  }
+
+
+const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
+  open,
+  title,
+  description,
+  cancelLabel,
+  confirmLabel,
+  onCancel= cancelButtonClicked,
+  onConfirm = submitButtonClicked,
+
+  overlaySx,
+  containerSx,
+  headerSx,
+  bodySx,
+  footerSx,
+
+  titleSx,
+  descriptionSx,
+
+  cancelButtonSx,
+  confirmButtonSx,
+}) => {
+  if (!open) return null;
+
   return (
-    <>
-      <div
-        style={{
-          fontFamily:
-            "'Sofia-Pro', 'Campton', 'Helvetica', 'Arial', sans-serif",
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor : "gray"
+    <Box
+      sx={{
+        position: "fixed",
+        inset: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "rgba(0,0,0,0.4)",
+        zIndex: 1300,
+        ...overlaySx,
+      }}
+    >
+      <Box
+        sx={{
+          width: 500,
+          backgroundColor: "#fff",
+          borderRadius: 2,
+          overflow: "hidden",
+          ...containerSx,
         }}
       >
-        <div
-          style={{
-            position : "relative",
-            width: "370px",
-            backgroundColor: "#fff",
-            padding: "4px 14px",
-            borderRadius: "4px",
-            margin : "20px", 
-           
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            px: 2,
+            py: 1.5,
+            borderBottom: "1px solid #e0e0e0",
+            ...headerSx,
           }}
         >
-         <div style={{position: "relative", top: "-10px",}}>
-            <Paragraph
-            paragraph="Delete Employee Appraise Details"
-            color="rgba(0, 0, 0, 0.87)"
-            fontSize="1.5em"
-            fontWeight = '300'
+          <Paragraph
+            label={title}
+            sx={{ fontSize: "1.5rem",  fontWeight: 500,  ...titleSx,}}
           />
-         </div>
+          <Box sx={{ cursor: "pointer" }} onClick={onCancel}> ✕ </Box>
+        </Box>
 
-          <div style={{position:"relative", top:"-16px" }}>
-            <Paragraph
-            paragraph="Are you sure you want to delete this employee?"
-            color="black"
-            fontSize="1rem"
+        <Box
+          sx={{  px: 2,  py: 2,  ...bodySx,}}
+        >
+          <Paragraph
+            label={description}
+            sx={{ fontSize: "1rem",  ...descriptionSx,}}
           />
-          </div>
+        </Box>
 
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              justifyContent: "flex-end",
-              marginTop : "20px"
-            }}
-          >
-            <Button
-              label="Cancel"
-              color="blue"
-              backgroundColor="transparent"
-              border="1px solid blue"
-              borderRadius="4px"
-              padding="6px 16px"
-              margin = "0px 6px 0px 0px"
-            />
-            <Button
-              label="Submit"
-              backgroundColor="#d32f2f"
-              color="white"
-              borderRadius="4px"
-              border="none"
-              padding="6px 16px"
-            />
-          </div>
-        </div>
-      </div>
-    </>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "flex-end",
+            gap: 1,
+            px: 2,
+            py: 1.5,
+            borderTop: "1px solid #e0e0e0",
+            ...footerSx,
+          }}
+        >
+          <Button
+            label={cancelLabel}
+            onClick={onCancel}
+            sx={{  backgroundColor: "#757575",  color: "#fff",  ...cancelButtonSx,}}
+          />
+          <Button
+            label={confirmLabel}
+            onClick={onConfirm}
+            sx={{  backgroundColor: "#1976d2",  color: "#fff",  ...confirmButtonSx,}}
+          />
+        </Box>
+      </Box>
+    </Box>
   );
 };
 

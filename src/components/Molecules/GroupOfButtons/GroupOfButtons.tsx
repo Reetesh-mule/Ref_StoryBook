@@ -1,42 +1,67 @@
 import React from "react";
-import Box from "../../Atoms/Box/Box";
+import Button from "../../Atoms/Button/Button";
+import { Box } from "@mui/material";
 
-export interface FeatureItemProps {
+export interface GroupOfButtonsProps {
   boxArray: string[];
+
+  /** Layout */
+  direction?: "row" | "column";
+  align?: "flex-start" | "center" | "flex-end";
+
+  /** Button behavior */
+  disabled?: boolean;
+  onButtonClick?: (label: string) => void;
+
+  /** Style overrides */
+  boxSx?: object;
+  buttonSx?: object;
 }
 
-const FeatureButtons: React.FC<FeatureItemProps> = ({ boxArray} :{ boxArray : string []} ) => {
+const GroupOfButtons: React.FC<GroupOfButtonsProps> = ({
+  boxArray,
+  direction = "row",
+  align = "center",
+  disabled = false,
+  onButtonClick,
+  boxSx,
+  buttonSx,
+}) => {
   return (
-    <div
-        style={{
-          backgroundColor: "#0066b2",
-          padding: "30px ",
-          borderRadius: "8px",
-          display: "flex",
-          justifyContent : "center",
-          flexWrap: "wrap",
-          gap: "20px",
-        }}
-      >
-        {boxArray.map((item) => (
-          <Box
-            key={item}
-            label={item}
-            // Passing all props dynamically
-            backgroundColor="#ffffff"
-            color="#000000"
-            hoverBg="#720e9e"
-            hoverColor="#ffffff"
-            padding="16px 30px"
-            borderRadius="30px"
-            fontSize="16px"
-            fontWeight="500"
-          />
-        ))}
-      </div>
+    <Box
+      sx={{
+        backgroundColor: "#0066b2",
+        padding: "30px",
+        borderRadius: "8px",
+        display: "flex",
+        justifyContent: align,
+        flexDirection: direction,
+        flexWrap: "wrap",
+        gap: "20px",
+        ...boxSx,
+      }}
+    >
+      {boxArray.map((item, index) => (
+        <Button
+          key={`${item}-${index}`}
+          label={item}
+          disabled={disabled}
+          onClick={() => onButtonClick?.(item)}
+          sx={{
+            backgroundColor: "#ffffff",
+            color: "#000000",
+            hoverBg: "#720e9e",
+            hoverColor: "#ffffff",
+            padding: "16px 30px",
+            borderRadius: "30px",
+            fontSize: "16px",
+            fontWeight: "500",
+            ...buttonSx,
+          }}
+        />
+      ))}
+    </Box>
   );
 };
 
-export default FeatureButtons;
-
-
+export default GroupOfButtons;

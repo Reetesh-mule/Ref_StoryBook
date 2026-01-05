@@ -15,17 +15,12 @@ type Story = StoryObj<typeof Button>;
 export const Primary: Story = {
   args: {
     label: "Primary Button",
-    variant: "contained",
-    color: "primary",
   },
 };
 
 export const Playground: Story = {
   args: {
     label: "Edit Me",
-    variant: "contained",
-    color: "primary",
-    size: "medium",
     sx: {
       fontSize: "16px",
       fontWeight: 600,

@@ -8,7 +8,7 @@ export interface TextInputProps {
   id?: string;
   type?: "text" | "email" | "password" | "number" | "search" | "tel";
 
-
+  placeholder? : string, 
   value?: string | number;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
@@ -16,6 +16,7 @@ export interface TextInputProps {
   error?: boolean;
   helperText?: string;
   fullWidth?: boolean;
+  sx? : object
 }
 
 const TextInput = ({
@@ -24,12 +25,14 @@ const TextInput = ({
   id,
   type = "text",
   value,
+  placeholder,
   onChange,
   required = false,
   disabled = false,
   error = false,
   helperText,
   fullWidth = true,
+  sx
 }: TextInputProps) => {
   return (
     <TextField
@@ -38,12 +41,17 @@ const TextInput = ({
       label={label}
       type={type}
       value={value}
+      placeholder={placeholder}
       onChange={onChange}
       required={required}
       disabled={disabled}
       error={error}
       helperText={helperText}
       fullWidth={fullWidth}
+      sx={{
+        fontSize : "16px",
+        ...sx,
+      }}
     />
   );
 };

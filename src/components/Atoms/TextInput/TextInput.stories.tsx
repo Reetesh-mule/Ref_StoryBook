@@ -21,6 +21,9 @@ export const Text: Story = {
     label: "Name",
     name: "name",
     type: "text",
+    sx : {
+      color: "blue",
+    } 
   },
 };
 

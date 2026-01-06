@@ -1,14 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import FeatureButtons from "./FeatureButtons";
+import GroupOfButtons from "./GroupOfButtons";
 
-const meta: Meta<typeof FeatureButtons> = {
-  title: "Molecules/FeatureItem",
-  component: FeatureButtons,
+const meta: Meta<typeof GroupOfButtons> = {
+  title: "Molecules/GroupOfButtons",
+  component: GroupOfButtons,
+  tags: ["autodocs"]
 };
 export default meta;
 
-export const Default: StoryObj<typeof FeatureButtons> = {
+export const Default: StoryObj<typeof GroupOfButtons> = {
   args: {
-    boxArray: ["Feature Title"],
+    boxArray: ["FASTEST", "AI INTEGRATION", "QUICK CHAT SUPPORT", "EASY TO USE"],
+
+    boxSx :{
+      backgroundColor: "#0066b2",
+      padding: "30px ",
+    },
+
+    buttonSx :{
+      backgroundColor:"#ffffff",
+      color:"#000000",
+      hoverBg:"#720e9e",
+      hoverColor:"#ffffff",
+    }
   },
 };

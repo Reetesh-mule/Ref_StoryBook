@@ -22,7 +22,6 @@ export const SignInForm = ({
   validationSchema: createSigninValidationSchema((key:string ): string => key),
   onSubmit,
 });
-
   return (
     <Container maxWidth="xs">
       <Box
@@ -106,7 +105,6 @@ export const SignInForm = ({
             >
               Forgot Password?
             </Typography>
-
             <Typography
               variant="body2"
               color="primary"

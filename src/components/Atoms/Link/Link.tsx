@@ -15,6 +15,7 @@ export interface LinkProps {
   fontSize?: string;
   fontWeight?: string;
   margin?: string;
+  sx? : object
 }
 
 const StyledLink = styled.a<{
@@ -57,6 +58,7 @@ const Link = ({
   fontSize = "1rem",
   fontWeight = "400",
   margin = "0",
+  sx,
 }: LinkProps) => {
   return (
     <StyledLink
@@ -71,6 +73,7 @@ const Link = ({
       $margin={margin}
       $underline={underline}
       $disabled={disabled}
+      style={{...sx}}
     >
       {label}
     </StyledLink>

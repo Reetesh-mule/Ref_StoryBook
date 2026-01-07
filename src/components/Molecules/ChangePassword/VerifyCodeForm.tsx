@@ -59,7 +59,8 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = ({
             "&:focus": {
               border: "1px solid #007bff",
               outline: "none"
-            }
+            },
+            ...inputSx,
         }}
       />
 
@@ -89,7 +90,8 @@ const VerifyCodeForm: React.FC<VerifyCodeFormProps> = ({
               cursor:" not-allowed",
               background: "linear-gradient(135deg, #007bff, #0056b3)",
               opacity:" 0.6"
-            }
+            },
+            ...buttonSx
         }}
       />
     </AuthFormContainer>

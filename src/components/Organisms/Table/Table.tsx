@@ -1,0 +1,58 @@
+import  { DataGrid} from '@mui/x-data-grid';
+import { Box } from '@mui/material';
+import type { ReusableDataGridProps } from './Table.types';
+
+const ReusableDataGrid = ({
+  rows,
+  columns,
+  pageSize = 5,
+  pageSizeOptions = [5, 10, 20],
+  loading = false,
+  testId = 'reusable-datagrid',
+  autoHeight = true,
+  checkboxSelection = false,
+  onRowClick,
+}: ReusableDataGridProps) => {
+  return (
+    <Box pt={2} data-testid={testId}>
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        loading={loading}
+        pagination
+        autoHeight={autoHeight}
+        checkboxSelection={checkboxSelection}
+        onRowClick={onRowClick}
+        initialState={{
+          pagination: {
+            paginationModel: { pageSize },
+          },
+        }}
+        pageSizeOptions={pageSizeOptions}
+        disableRowSelectionOnClick
+        sx={{
+          '& .MuiDataGrid-columnHeader': {
+            backgroundColor: '#50a7ff',
+            color: '#000',
+            fontWeight: 800,
+          },
+          '& .MuiDataGrid-columnHeaderTitle': {
+            fontWeight: 500,
+            fontSize: '1.1rem',
+          },
+          '& .MuiDataGrid-sortIcon': {
+            color: '#757575',
+          },
+          '& .MuiDataGrid-iconButtonContainer .MuiIconButton-root:hover': {
+            backgroundColor: '#50a7ff',
+          },
+          '& .MuiDataGrid-iconButtonContainer .MuiIconButton-root.Mui-focusVisible': {
+            backgroundColor: '#155a9c',
+          },
+        }}
+      />
+    </Box>
+  );
+};
+
+export default ReusableDataGrid;

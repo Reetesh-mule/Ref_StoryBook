@@ -1,24 +1,21 @@
 import { Button as MuiButton } from "@mui/material";
+import type { ButtonProps as MuiButtonProps } from "@mui/material";
+import type { SxProps, Theme } from "@mui/system";
 
-interface ButtonProps {
+export interface ButtonProps extends MuiButtonProps {
   label: string;
-  sx?: {
-    backgroundColor?: string;
-    color?: string;
+  sx?: SxProps<Theme> & {
     hoverBg?: string;
     hoverColor?: string;
-    [key: string]: any;
   };
-  onClick?: () => void;
-  disabled?: boolean;
 }
 
-const Button: React.FC<ButtonProps> = ({ label, sx = {}, ...props }) => {
-  const {
-    hoverBg,
-    hoverColor,
-    ...restSx
-  } = sx;
+const Button: React.FC<ButtonProps> = ({
+  label,
+  sx,
+  ...props
+}) => {
+  const { hoverBg, hoverColor, ...restSx } = sx || {};
 
   return (
     <MuiButton

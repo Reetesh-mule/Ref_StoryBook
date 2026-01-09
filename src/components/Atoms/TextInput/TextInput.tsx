@@ -6,7 +6,7 @@ export interface TextInputProps {
   label?: string;
   name: string;
   id?: string;
-  type?: "text" | "email" | "password" | "number" | "search" | "tel";
+  type?: "text" | "email" | "password" | "number" | "search" | "tel" | "date";
 
   placeholder? : string, 
   value?: string | number;

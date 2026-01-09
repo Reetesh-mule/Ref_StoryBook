@@ -1,0 +1,111 @@
+import {
+  FaCheck,
+  FaTimes,
+  FaUser,
+  FaUserCircle,
+  FaUsers,
+  FaEye,
+  FaEyeSlash,
+  FaLock,
+  FaUnlock,
+  FaBell,
+  FaHeart,
+  FaStar,
+  FaRegStar,
+  FaFilter,
+  FaSort,
+  FaUpload,
+  FaDownload,
+  FaSignOutAlt,
+  FaSignInAlt,
+} from "react-icons/fa";
+
+import {
+  MdAdd,
+  MdEdit,
+  MdDelete,
+  MdSearch,
+  MdSettings,
+  MdHome,
+  MdInfo,
+  MdWarning,
+  MdError,
+  MdCheckCircle,
+  MdCancel,
+  MdRefresh,
+  MdClose,
+  MdMenu,
+  MdMoreVert,
+  MdMoreHoriz,
+  MdArrowBack,
+  MdArrowForward,
+  MdArrowUpward,
+  MdArrowDownward,
+  MdNotifications,
+} from "react-icons/md";
+
+import {
+  AiOutlineHome,
+  AiOutlinePlus,
+  AiOutlineMinus,
+  AiOutlineLogout,
+  AiOutlineLogin,
+} from "react-icons/ai";
+
+export const ICON_MAP = {
+
+  Check: FaCheck,
+  Close: FaTimes,
+  Success: MdCheckCircle,
+  Error: MdError,
+  Warning: MdWarning,
+  Info: MdInfo,
+  Cancel: MdCancel,
+
+  User: FaUser,
+  UserCircle: FaUserCircle,
+  Users: FaUsers,
+  Login: AiOutlineLogin,
+  Logout: AiOutlineLogout,
+  SignIn: FaSignInAlt,
+  SignOut: FaSignOutAlt,
+  Lock: FaLock,
+  Unlock: FaUnlock,
+
+  Add: MdAdd,
+  Edit: MdEdit,
+  Delete: MdDelete,
+  View: FaEye,
+  Hide: FaEyeSlash,
+  Refresh: MdRefresh,
+  Upload: FaUpload,
+  Download: FaDownload,
+
+
+  Home: AiOutlineHome,
+  Dashboard: MdHome,
+  Menu: MdMenu,
+  Back: MdArrowBack,
+  Forward: MdArrowForward,
+  Up: MdArrowUpward,
+  Down: MdArrowDownward,
+
+  Search: MdSearch,
+  Filter: FaFilter,
+  Sort: FaSort,
+  MoreVertical: MdMoreVert,
+  MoreHorizontal: MdMoreHoriz,
+  Plus: AiOutlinePlus,
+  Minus: AiOutlineMinus,
+  CloseSmall: MdClose,
+
+ 
+  Bell: FaBell,
+  Notification: MdNotifications,
+  Heart: FaHeart,
+  Star: FaStar,
+  StarOutline: FaRegStar,
+  Settings: MdSettings,
+} as const;
+
+export type IconName = keyof typeof ICON_MAP;

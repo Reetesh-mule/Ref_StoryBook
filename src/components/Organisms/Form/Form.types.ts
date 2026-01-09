@@ -5,15 +5,18 @@ export type FieldType =
   | "email"
   | "password"
   | "number"
-  | "date";
+  | "date"
+  | "select"
 
 export interface FormFieldConfig {
   name: string;
-  label: string;
+  label?: string;
+  textInputlabel? : string;
   labelSx? : object;
   type?: FieldType;
   placeholder?: string;
   required?: boolean;
+  options? :string[] | number[], 
   disabled?: boolean;
   showPasswordToggle?: boolean;
   grid?: {
@@ -42,6 +45,7 @@ export interface FormProps {
 
   width?: string | number;
   fields: FormFieldConfig[];
+  fieldSx? : object;
 
   primaryButton: FormButtonConfig;
   secondaryButton?: FormButtonConfig;

@@ -2,20 +2,22 @@ import { Box, Grid, useMediaQuery } from "@mui/material";
 import { useState } from "react";
 
 import Heading from "../../Atoms/Heading/Heading";
-import TextInput from "../../Atoms/TextInput/TextInput";
-import Label from "../../Atoms/Label/Label";
 import Button from "../../Atoms/Button/Button";
 
 import type { FormProps } from "./Form.types";
 import Icon from "../../Atoms/Icon/Icon";
+import SelectOption from "../../Molecules/SelectOption/SelectOption";
+import InputForm from "../../Molecules/InputField/InputField";
 
 const Form: React.FC<FormProps> = ({
   title,
   titleSx,
   subtitle,
   headerIcon,
+  headerIconSx,
   width = "400px",
   fields,
+  fieldSx,
   primaryButton,
   secondaryButton,
   onSubmit,
@@ -47,7 +49,10 @@ const Form: React.FC<FormProps> = ({
         ...containerSx,
       }}
     >
-      <Icon icon={headerIcon}/>
+      <Icon icon={headerIcon} sx={{ 
+        textAlign : "center",
+        ...headerIconSx}}
+        />
       <Heading variant="h5" label={title} sx={{
         textAlign : "center",
         marginBottom : "10px",
@@ -69,20 +74,34 @@ const Form: React.FC<FormProps> = ({
                 md:field.grid?.md
             }}
           >
-            <Label
-              text={field.label}
-              required={field.required}
-              htmlFor={field.name}
-              sx={{...field.labelSx}}
-            />
-            <TextInput
-              name={field.name}
-              type={field.type ?? "text"}
-              placeholder={field.placeholder}
-              disabled={field.disabled}
-              onChange={handleChange(field.name)}
-              sx={field.sx}
-            />
+            
+            {field.type === "select" ? (
+                <SelectOption
+                  selectContainerSx={fieldSx}
+                  label={field.label}
+                  labelStyleSx={field.labelSx}
+                  selectItem={field.options ?? []}
+                  onChange={(value: string) =>
+                    setFormState({ ...formState, [field.name]: value })
+                  }
+                  selectSx={field.sx}
+                />
+              ) : (
+                <InputForm
+                  name={field.name}
+                  type={field.type ?? "text"}
+                  label= {field.label}
+                  textInputlabel = {field.textInputlabel}
+                  gridXs={field.grid}
+                  labelStyleSx={field.labelSx}
+                  placeholder={field.placeholder}
+                  disabled={field.disabled}
+                  onChange={handleChange(field.name)}
+                  inputContainerSx={fieldSx}
+                  inputFieldSx={field.sx}
+                />
+              )}
+
           </Grid>
         ))}
       </Grid>

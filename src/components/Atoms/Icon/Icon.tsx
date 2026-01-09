@@ -8,6 +8,7 @@ export interface IconProps {
   backgroundColor?: string;
   shape?: "none" | "circle" | "square";
   ariaLabel?: string;
+  sx?: object;
 }
 
 const Icon = ({
@@ -17,6 +18,7 @@ const Icon = ({
   backgroundColor,
   shape = "none",
   ariaLabel,
+  sx
 }: IconProps) => {
   const IconComponent = ICON_MAP[iconName];
 
@@ -34,6 +36,7 @@ const Icon = ({
         backgroundColor,
         borderRadius:
           shape === "circle" ? "50%" : shape === "square" ? "4px" : "0",
+          ...sx
       }}
     >
       <IconComponent size={size} />

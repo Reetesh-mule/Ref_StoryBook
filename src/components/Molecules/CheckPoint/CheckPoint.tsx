@@ -1,22 +1,37 @@
-import { Box } from "@mui/material";
-import { FaCheck } from "react-icons/fa";
+import { Box, useTheme } from "@mui/material";
 import Icon from "../../Atoms/Icon/Icon";
 import Paragraph from "../../Atoms/Paragraph/Paragraph";
 import type { CheckPointProps } from "./CheckPoint.types";
+
 const CheckPoint = ({
   label,
-  icon = <FaCheck />,
+  iconName = "Check",
   iconVariant = "success",
   iconSize = 16,
   gap = 1,
   textColor = "text.primary",
   textVariant = "body1",
-fontWeight = 900,
+  fontWeight = 400,
   textProps,
 }: CheckPointProps) => {
+  const theme = useTheme();
+
+  const iconColorMap = {
+    success: theme.palette.success.main,
+    error: theme.palette.error.main,
+    warning: theme.palette.warning.main,
+    info: theme.palette.info.main,
+  };
+
   return (
     <Box display="flex" alignItems="center" gap={gap}>
-      <Icon icon={icon} variant={iconVariant} size={iconSize} decorative />
+      <Icon
+        iconName={iconName}
+        size={iconSize}
+        color={iconColorMap[iconVariant]}
+        ariaLabel={iconName}
+      />
+
       <Paragraph
         label={label}
         variant={textVariant}
@@ -27,4 +42,5 @@ fontWeight = 900,
     </Box>
   );
 };
+
 export default CheckPoint;

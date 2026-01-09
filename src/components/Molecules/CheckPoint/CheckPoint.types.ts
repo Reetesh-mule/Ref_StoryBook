@@ -1,13 +1,18 @@
-import type { ReactNode } from "react";
+
 import type { TypographyProps } from "@mui/material";
+import type { IconName } from "../../Atoms/Icon/Icons.icon";
+
 export interface CheckPointProps {
   label: string;
-  icon?: ReactNode;
-  iconVariant?: "success" | "error" | "info" | "warning";
+
+  iconName?: IconName;
+  iconSize?: number;
+  iconVariant?: "success" | "error" | "warning" | "info";
+
+  gap?: number;
+
   textColor?: TypographyProps["color"];
   textVariant?: TypographyProps["variant"];
-  textProps?: TypographyProps;
   fontWeight?: TypographyProps["fontWeight"];
-  iconSize?: number;
-  gap?: number;
+  textProps?: Partial<TypographyProps>;
 }

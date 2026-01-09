@@ -1,11 +1,11 @@
 import styled from "styled-components";
+import type { CSSProperties } from "react";
 
 export type LinkTarget = "_self" | "_blank";
 
 export interface LinkProps {
   label: string;
   href: string;
-
   target?: LinkTarget;
   disabled?: boolean;
   underline?: boolean;
@@ -15,8 +15,8 @@ export interface LinkProps {
   fontSize?: string;
   fontWeight?: string;
   margin?: string;
+  linkSx?: CSSProperties;
 }
-
 const StyledLink = styled.a<{
   $color: string;
   $hoverColor: string;
@@ -57,6 +57,7 @@ const Link = ({
   fontSize = "1rem",
   fontWeight = "400",
   margin = "0",
+  linkSx
 }: LinkProps) => {
   return (
     <StyledLink
@@ -64,6 +65,7 @@ const Link = ({
       target={target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}
       aria-disabled={disabled}
+      style={linkSx}   
       $color={color}
       $hoverColor={hoverColor}
       $fontSize={fontSize}

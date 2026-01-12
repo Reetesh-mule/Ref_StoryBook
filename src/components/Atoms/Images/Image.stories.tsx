@@ -6,7 +6,6 @@ const meta: Meta<typeof Image> = {
   title: "Atoms/Image",
   component: Image,
   tags: ["autodocs"],
-
   args: {
     src: cake,
     alt: "Sample image",
@@ -17,14 +16,12 @@ const meta: Meta<typeof Image> = {
     lazy: true,
     draggable: false,
   },
-
   argTypes: {
     width: { control: "text" },
     height: { control: "text" },
     maxWidth: { control: "text" },
     maxHeight: { control: "text" },
     aspectRatio: { control: "text" },
-
     borderRadius: { control: "text" },
     objectFit: {
       control: "select",
@@ -40,10 +37,8 @@ const meta: Meta<typeof Image> = {
     testId: { control: "text" },
   },
 };
-
 export default meta;
 export const Default: StoryObj<typeof Image> = {};
-
 export const Avatar: StoryObj<typeof Image> = {
   args: {
     width: "48px",
@@ -52,7 +47,6 @@ export const Avatar: StoryObj<typeof Image> = {
     objectFit: "cover",
   },
 };
-
 export const Banner: StoryObj<typeof Image> = {
   args: {
     maxWidth: "100%",
@@ -61,3 +55,11 @@ export const Banner: StoryObj<typeof Image> = {
   },
 };
 
+export const WithFallback: StoryObj<typeof Image> = {
+  args: {
+    src: "https://broken-url.com/image.png",
+    fallbackSrc: "https://via.placeholder.com/150",
+    alt: "Fallback image",
+    width: "150px",
+  },
+};

@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import TextInput from "./TextInput";
-
 const meta: Meta<typeof TextInput> = {
   title: "Atoms/TextInput",
   component: TextInput,
@@ -12,21 +11,18 @@ const meta: Meta<typeof TextInput> = {
   },
   tags : ["autodocs"],
 };
-
 export default meta;
 type Story = StoryObj<typeof TextInput>;
-
 export const Text: Story = {
   args: {
     label: "Name",
     name: "name",
     type: "text",
-    sx : {
+    style : {
       color: "blue",
     } 
   },
 };
-
 export const Email: Story = {
   args: {
     label: "Email",
@@ -34,7 +30,6 @@ export const Email: Story = {
     type: "email",
   },
 };
-
 export const Password: Story = {
   args: {
     label: "Password",
@@ -42,7 +37,6 @@ export const Password: Story = {
     type: "password",
   },
 };
-
 export const Number: Story = {
   args: {
     label: "Age",

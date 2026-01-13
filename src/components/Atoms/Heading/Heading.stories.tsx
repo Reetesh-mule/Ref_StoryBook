@@ -11,25 +11,6 @@ export default meta;
 type Story = StoryObj<typeof Heading>;
 
 export const H1: Story = {
-  args: { variant: "h1", label: "Heading H1" },
+  args: { variant: "h1", label: "Heading H1", headingStyle :{} },
 };
 
-export const H2: Story = {
-  args: { variant: "h2", label: "Heading H2" },
-};
-
-export const H3: Story = {
-  args: { variant: "h3", label: "Heading H3" },
-};
-
-export const H4: Story = {
-  args: { variant: "h4", label: "Heading H4" },
-};
-
-export const H5: Story = {
-  args: { variant: "h5", label: "Heading H5" },
-};
-
-export const H6: Story = {
-  args: { variant: "h6", label: "Heading H6" },
-};  

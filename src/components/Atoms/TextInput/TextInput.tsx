@@ -4,8 +4,9 @@ export interface TextInputProps {
   label?: string;
   name: string;
   id?: string;
-  type?: "text" | "email" | "password" | "number" | "search" | "tel";
-  placeholder?: string;
+  type?: "text" | "email" | "password" | "number" | "search" | "tel" | "date";
+
+  placeholder? : string, 
   value?: string | number;
   defaultValue?: string | number;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;

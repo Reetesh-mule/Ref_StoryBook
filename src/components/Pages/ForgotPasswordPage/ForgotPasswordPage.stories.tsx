@@ -8,9 +8,5 @@ const meta: Meta<typeof ForgotPasswordPage> = {
 export default meta;
 
 export const Default: StoryObj<typeof ForgotPasswordPage> = {
-  args :{
-    text : [
-   
-  ],
-  }
+  args :{ }
 };

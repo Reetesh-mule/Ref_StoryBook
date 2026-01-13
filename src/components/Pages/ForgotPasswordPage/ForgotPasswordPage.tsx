@@ -1,4 +1,4 @@
-import ForgotPasswordForm from "../../Molecules/ChangePassword/ForgotPasswordForm";
+import Form from "../../Organisms/Form/Form";
 import styled from "styled-components";
 
 const PageWrapper = styled.div`
@@ -12,7 +12,30 @@ const PageWrapper = styled.div`
 const ForgotPasswordPage = () => {
   return (
     <PageWrapper>
-      <ForgotPasswordForm inputPlaceholder="Enter your registered email"/>
+      <Form
+        title="Forgot Password"
+        titleStyle = {{
+          color:"#333",
+          fontSize:"1.75rem",
+          margin:"0 0 1.5rem 0",
+        }}
+        width={400}
+        fields={[
+          {
+            name: "email",
+            type : "email",
+            placeholder : "Enter your registered mail",
+            grid: { xs: 12 },
+            inputStyle: {
+            },
+          },
+
+        ]}
+        fieldStyle={{}}
+        primaryButton={{
+          label: "Send Code",
+        }}
+      />
     </PageWrapper>
   );
 };

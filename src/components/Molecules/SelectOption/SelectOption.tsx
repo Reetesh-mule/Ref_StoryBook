@@ -20,12 +20,16 @@ export const FormInput = styled.div`
 
 
 interface SelectOptionProps {
+  selectContainerStyle? : object;
   label?: string;
+  name? : string;
   noValue?: string;
-  selectItem: string[];
+  selectItem: string[] | number[];
 
   value?: string;
   onChange?: (event: any) => void;
+
+  gridXs?: {xs?: number, md?: number, sm? : number},
 
   disabled?: boolean;
   required?: boolean;
@@ -34,15 +38,18 @@ interface SelectOptionProps {
   fullWidth?: boolean;
 
   labelStyleSx? : object;
-  selectSx? : object;
-  menuItemSx? : object;
+  selectStyle? : object;
+  menuItemStyle? : object;
 }
 
 const SelectOption: React.FC<SelectOptionProps> = ({
-  label = "Label",
+  selectContainerStyle,
+  label,
+  name,
   noValue = "Select option",
   selectItem = [],
   value = "",
+  gridXs,
   onChange,
   disabled = false,
   required = false,
@@ -50,37 +57,41 @@ const SelectOption: React.FC<SelectOptionProps> = ({
   helperText,
   fullWidth = true,
   labelStyleSx,
-  selectSx,
-  menuItemSx,
+  selectStyle,
+  menuItemStyle,
 }) => {
   return (
-    <Grid style={{ display: "flex", alignItems: "center" }}>
+    <Grid size={gridXs} style={{ display: "flex", alignItems: "center", ...selectContainerStyle }}>
       <FormInput>
-        <Label 
+        { label && (
+          <Label 
           text={label} 
-          sx={{
+          labelStyle={{
             width: "10rem",
             fontSize: "1rem",
             fontWeight: "bold",
             ...labelStyleSx
           }}
         />
+        )}
 
         <Select
           fullWidth={fullWidth}
           value={value}
+          name={name}
           onChange={onChange}
           displayEmpty
           disabled={disabled}
+          required ={required}
           error={error}
-          style={{...selectSx}}
+          style={{...selectStyle}}
         >
-          <MenuItem value="" disabled style={{...menuItemSx}}>
+          <MenuItem value="" disabled style={{...menuItemStyle}}>
             {noValue}
           </MenuItem>
 
           {selectItem.map((item) => (
-            <MenuItem key={item} value={item} style={{...menuItemSx}}>
+            <MenuItem key={item} value={item} style={{...menuItemStyle}}>
               {item}
             </MenuItem>
           ))}

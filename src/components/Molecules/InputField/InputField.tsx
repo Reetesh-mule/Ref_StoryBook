@@ -25,9 +25,13 @@ export const LableStyle = styled.label`
 `;
 
 export interface InputFormProp {
-  label: string;
+  inputContainerSx? : object;
+  label?: string;
+  Inputlabel?: string;
   type?: TextInputProps["type"];
   name?: string;
+
+  gridXs?: {xs?: number, md?: number, sm? : number},
 
   value?: string | number;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -44,10 +48,13 @@ export interface InputFormProp {
 }
 
 const InputForm: React.FC<InputFormProp> = ({
-  label = "Name",
+  inputContainerSx,
+  label,
+  Inputlabel,
   type = "text",
   name = "name",
   value,
+  gridXs,
   onChange,
   placeholder,
   disabled = false,
@@ -59,21 +66,24 @@ const InputForm: React.FC<InputFormProp> = ({
   labelStyleSx,
 }) => {
   return (
-    <Grid style={{ display: "flex", alignItems: "space-around" }}>
+    <Grid size={gridXs} style={{ display: "flex", alignItems: "space-around", ...inputContainerSx }}>
       <FormInput>
-        <Label 
+        {label && (
+          <Label 
           text={label} 
-          sx={{
+          labelStyle={{
             width: "10rem",
             fontSize: "1rem",
             fontWeight: "bold",
             ...labelStyleSx
           }}
-        />    
+        />  
+        )}  
 
         <TextInput
           fullWidth={fullWidth}
           type={type}
+          label={Inputlabel}
           name={name}
           value={value}
           onChange={onChange}
@@ -83,7 +93,6 @@ const InputForm: React.FC<InputFormProp> = ({
           error={error}
           helperText={helperText}
           sx={{
-            width :"500px",
             ...inputFieldSx}}
         />
       </FormInput>

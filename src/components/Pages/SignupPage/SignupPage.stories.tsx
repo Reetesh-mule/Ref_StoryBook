@@ -9,8 +9,6 @@ export default meta;
 
 export const Default: StoryObj<typeof SignupPage> = {
   args :{
-    text : [
-   
-  ],
+    
   }
 };

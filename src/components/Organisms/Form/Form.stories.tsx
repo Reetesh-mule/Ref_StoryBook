@@ -13,49 +13,115 @@ export default meta;
 /* ------------------------------------------------------------------ */
 export const SignIn: StoryObj<typeof Form> = {
   args: {
-    containerSx : {},
-    headerIcon : "",
-    headerIconSx : {},
+    containerStyle : {},
     title: "Sign In",
-    titleSx :{},
+    titleStyle :{},
     width: 400,
     fields: [
       {
         name: "email",
-        label: "Email",
-        labelSx : {
-          display : "none"
-        },
+        textInputlabel: "Email",       
         type: "email",
         placeholder: "Enter email",
-        grid: {xs:12},
-        sx : {
-        }
+        grid: {xs:12},    
       },
       {
         name: "password",
-        label: "Password",
-        labelSx : {
+        textInputlabel: "Password",
+        labelStyle : {
           display: "none"
         },
         type: "password",
         placeholder: "Enter password",
         grid: {xs:12},
-        sx : {
+        inputStyle : {
            
         }
       },
     ],
-    fieldSx : {},
+
+    checkbox : {
+      label : "Remember me",
+      name : "remember me"
+    },
+    fieldStyle : {},
     primaryButton: {
       label: "Login",
       fullWidth: true,
-      sx: {}
+      buttonStyle: {}
     },
-   
+   hyperLinks : [
+      {
+        label : "Forgot password?",
+        href : "#",
+        target : "_blank",
+        disabled : false,
+        underline : true,
+        hyperLinkStyle : {},
+      },
+      {
+        label : "Don't have an account? Sign up!",
+        href : "#",
+        target : "_blank",
+        disabled : false,
+        underline : true,
+        hyperLinkStyle : {},
+      }
+    ],
   },
 };
 
+
+export const SignUp: StoryObj<typeof Form> = {
+  args: {
+    title: "Create Account",
+    width : "400px",
+    primaryButton: {
+    label :"Sign Up",},
+    fields: [
+      {
+        name: "firstName",
+        textInputlabel: "First Name",
+        grid: {xs:12, sm: 6},
+        inputStyle : {
+          width : "200px",
+        }
+      },
+      {
+        name: "lastName",
+        textInputlabel: "Last Name",
+        grid: {xs:12, sm: 6},
+         inputStyle : {
+          width : "200px",
+        }
+      },
+      {
+        name: "email",
+        textInputlabel: "Email",
+        type: "email",
+        grid:  {xs :12},
+      },
+      {
+        name: "password",
+        textInputlabel: "Password",
+        type: "password",
+        grid:  {xs :12},
+      },
+    ],
+
+    hyperLinks : [
+      {
+        label : "Already have an account? Sign in!",
+        href : "#",
+        target : "_blank",
+        disabled : false,
+        underline : true,
+        hyperLinkStyle : {},
+      }
+    ],
+    hyperLinksContainerStyle : {}
+  },
+};
 
 /* ------------------------------------------------------------------ */
 /* EDIT EMPLOYEE */
@@ -65,25 +131,35 @@ export const EditEmployee: StoryObj<typeof Form> = {
     title: "Edit Employee",
     width: 700,
     fields: [
-      { name: "employeeId", label: "Employee ID",type:"text", grid : {xs: 12}, sx : {} },
-      { name: "department", label: "Department",type:"select", options : ["HR", "Sales", "Software Development"], grid : {xs: 12}, sx : {} },
-      { name: "designation", label: "Designation",type:"text", grid : {xs: 12}, sx : {} },
+      { name: "employeeId", label: "Employee ID",type:"text", grid : {xs: 12}, inputStyle : {} },
+      { 
+        name: "department", 
+        label: "Department",
+        type:"select", 
+        options : [
+          {label :"HR", value :"hr"},
+           {label :"Sales", value : "sales"}, 
+           {label :"Software Development", value : "development"}
+          ], 
+        grid : {xs: 12}, inputStyle : {} 
+      },
+      { name: "designation", label: "Designation",type:"text", grid : {xs: 12}, inputStyle : {} },
 
-      { name: "firstName", label: "First Name",type:"text", grid : {md: 12}, sx : {}},
-      { name: "lastName", label: "Last Name",type:"text", grid : {md: 12}, sx : {}},
+      { name: "firstName", label: "First Name",type:"text", grid : {md: 12}, inputStyle : {}},
+      { name: "lastName", label: "Last Name",type:"text", grid : {md: 12}, inputStyle : {}},
 
-      { name: "email", label: "Email", type: "email", grid : {md: 12}, sx : {}},
-      { name: "phone", label: "Phone Number",type:"number", grid : {md: 12}, sx : {}},
+      { name: "email", label: "Email", type: "email", grid : {md: 12}, inputStyle : {}},
+      { name: "phone", label: "Phone Number",type:"number", grid : {md: 12}, inputStyle : {}},
 
-      { name: "location", label: "Location",type:"text", grid:  {xs: 12}, sx : {} },
+      { name: "location", label: "Location",type:"text", grid:  {xs: 12}, inputStyle : {} },
     ],
 
     primaryButton: {
       label: "Update Employee",
       fullWidth: true,
-      sx : {},
+      buttonStyle : {},
       onClick : ()=> {}
     },
-    containerSx : {}  
+    containerStyle : {}  
   },
 };

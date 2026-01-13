@@ -3,15 +3,17 @@ import type { TypographyProps } from "@mui/material";
 
 export interface ParagraphProps extends TypographyProps {
   label: string;
+  paragraphStyle? : object;
 }
 
 const Paragraph = ({
   label,
   variant = "body1",
+  paragraphStyle,
   ...rest
 }: ParagraphProps) => {
   return (
-    <Typography variant={variant} {...rest}>
+    <Typography variant={variant} sx={{...paragraphStyle}} {...rest}>
       {label}
     </Typography>
   );

@@ -20,7 +20,19 @@ export const Default: Story = {
     selectItem: ["HR", "Engineering", "Marketing"],
 
     labelStyleSx : {},
-    selectSx : {},
-    menuItemSx : {}
+    selectStyle : {},
+    menuItemStyle : {}
   },
 };
+
+export const WithoutLabel: Story = {
+  args: {
+    noValue: "Select Department",
+    selectItem: ["HR", "Engineering", "Marketing"],
+
+    labelStyleSx : {},
+    selectStyle : {},
+    menuItemStyle : {}
+  },
+};
+

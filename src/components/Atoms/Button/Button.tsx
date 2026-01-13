@@ -4,7 +4,7 @@ import type { SxProps, Theme } from "@mui/system";
 
 export interface ButtonProps extends MuiButtonProps {
   label: string;
-  sx?: SxProps<Theme> & {
+  buttonStyle?: SxProps<Theme> & {
     hoverBg?: string;
     hoverColor?: string;
   };
@@ -12,10 +12,10 @@ export interface ButtonProps extends MuiButtonProps {
 
 const Button: React.FC<ButtonProps> = ({
   label,
-  sx,
+  buttonStyle,
   ...props
 }) => {
-  const { hoverBg, hoverColor, ...restSx } = sx || {};
+  const { hoverBg, hoverColor, ...restSx } = buttonStyle || {};
 
   return (
     <MuiButton

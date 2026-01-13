@@ -8,7 +8,7 @@ export interface LabelProps {
   htmlFor?: string;
   required?: boolean;
   disabled?: boolean;
-  sx?: object;
+  labelStyle?: object;
 }
 
 const Label: React.FC<LabelProps> = ({
@@ -16,7 +16,7 @@ const Label: React.FC<LabelProps> = ({
   htmlFor,
   required = false,
   disabled = false,
-  sx,
+  labelStyle,
 }) => {
   return (
     <Box component="label" htmlFor={htmlFor}>
@@ -28,7 +28,7 @@ const Label: React.FC<LabelProps> = ({
           display: "inline-flex",
           alignItems: "center",
           gap: "4px",
-          ...sx,
+          ...labelStyle,
         }}
       >
         {text}

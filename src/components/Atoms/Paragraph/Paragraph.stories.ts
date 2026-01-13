@@ -30,7 +30,7 @@ export const CustomStyle: Story = {
   args: {
     label: "Custom styled paragraph",
     variant: "body1",
-    sx: {
+    paragraphStyle: {
       fontSize: "20px",
       fontWeight: 600,
       lineHeight: 1.6,

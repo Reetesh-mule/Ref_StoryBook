@@ -1,8 +1,6 @@
 import { TextField } from "@mui/material";
-import type { ChangeEvent } from "react";
-
+import type { ChangeEvent, CSSProperties } from "react";
 export interface TextInputProps {
- 
   label?: string;
   name: string;
   id?: string;
@@ -10,13 +8,15 @@ export interface TextInputProps {
 
   placeholder? : string, 
   value?: string | number;
+  defaultValue?: string | number;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
   disabled?: boolean;
   error?: boolean;
   helperText?: string;
   fullWidth?: boolean;
-  sx? : object
+  style?: CSSProperties;
+  "aria-label"?: string;
 }
 
 const TextInput = ({
@@ -25,6 +25,7 @@ const TextInput = ({
   id,
   type = "text",
   value,
+  defaultValue,
   placeholder,
   onChange,
   required = false,
@@ -32,7 +33,8 @@ const TextInput = ({
   error = false,
   helperText,
   fullWidth = true,
-  sx
+  style,
+  "aria-label": ariaLabel,
 }: TextInputProps) => {
   return (
     <TextField
@@ -41,6 +43,7 @@ const TextInput = ({
       label={label}
       type={type}
       value={value}
+      defaultValue={defaultValue}
       placeholder={placeholder}
       onChange={onChange}
       required={required}
@@ -48,9 +51,10 @@ const TextInput = ({
       error={error}
       helperText={helperText}
       fullWidth={fullWidth}
-      sx={{
-        fontSize : "16px",
-        ...sx,
+      aria-label={ariaLabel}
+      style={{
+        fontSize: "16px", 
+        ...style, 
       }}
     />
   );

@@ -5,7 +5,7 @@ import type { TypographyProps } from "@mui/material";
 export interface HeadingProps
   extends Omit<TypographyProps, "children"> {
   label: string;
-  headingStyle : object;
+  headingStyle?: object;
 }
 
 const Heading: React.FC<HeadingProps> = ({

@@ -27,8 +27,11 @@ import HelpIcon from "@mui/icons-material/Help";
 import DownloadIcon from "@mui/icons-material/Download";
 import UploadIcon from "@mui/icons-material/Upload";
 import LogoutIcon from "@mui/icons-material/Logout";
+
+import CheckIcon from "@mui/icons-material/Check";
 export const MUI_ICON_MAP: Record<string, SvgIconComponent> = {
   Person: PersonIcon,
+  Check: CheckIcon,
   CheckCircle: CheckCircleIcon,
   Cancel: CancelIcon,
   Star: StarIcon,

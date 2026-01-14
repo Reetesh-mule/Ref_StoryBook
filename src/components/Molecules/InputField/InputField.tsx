@@ -92,7 +92,7 @@ const InputForm: React.FC<InputFormProp> = ({
           disabled={disabled}
           error={error}
           helperText={helperText}
-          sx={{
+          style={{
             ...inputFieldSx}}
         />
       </FormInput>

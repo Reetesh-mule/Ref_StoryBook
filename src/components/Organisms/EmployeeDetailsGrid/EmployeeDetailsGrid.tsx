@@ -4,7 +4,7 @@ import DetailCard from "../../Molecules/DetailCard/DetailCard";
 const Grid = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 30px;
+  gap: 10px;
 `;
 
 const EmployeeDetailsGrid = ({ sections }: any) => {
@@ -15,6 +15,8 @@ const EmployeeDetailsGrid = ({ sections }: any) => {
           key={index}
           title={section.title}
           items={section.items}
+          cardStyle={section.cardStyle}
+          headerStyle={section.headerStyle}
         />
       ))}
     </Grid>

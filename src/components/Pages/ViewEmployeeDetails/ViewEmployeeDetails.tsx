@@ -27,6 +27,21 @@ const ViewEmployeeDetailsPage = () => {
         { label: "Location", value: "Pune" },
         { label: "Personal Number", value: "300212040101" },
       ],
+      cardStyle : {
+      flex: "1 1 200px",
+      padding: "20px",
+      backgroundColor: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
+      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)"
+    },
+    headerStyle : {
+      fontSize: "22px",
+      marginBottom: "12px",
+      color: "#333",
+      borderBottom: "2px solid #f0f2f5",
+      paddingBottom: "8px",
+    },
     },
     {
       title: "Contact Information",
@@ -38,6 +53,21 @@ const ViewEmployeeDetailsPage = () => {
         { label: "Permanent Address", value: "Pune" },
         { label: "Current Address", value: "Pune" },
       ],
+      cardStyle : {
+      flex: "1 1 200px",
+      padding: "20px",
+      backgroundColor: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
+      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)"
+    },
+    headerStyle : {
+      fontSize: "22px",
+      marginBottom: "12px",
+      color: "#333",
+      borderBottom: "2px solid #f0f2f5",
+      paddingBottom: "8px",
+    },
     },
     {
       title: "Employment Details",
@@ -51,6 +81,21 @@ const ViewEmployeeDetailsPage = () => {
         { label: "Project:", value: "Inhouse" },
         { label: "Employee Type:", value: "Senior Developer" },
       ],
+      cardStyle : {
+      flex: "1 1 200px",
+      padding: "20px",
+      backgroundColor: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
+      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)"
+    },
+    headerStyle : {
+      fontSize: "22px",
+      marginBottom: "12px",
+      color: "#333",
+      borderBottom: "2px solid #f0f2f5",
+      paddingBottom: "8px",
+    },
     },
     {
       title: "Back Details",
@@ -61,6 +106,21 @@ const ViewEmployeeDetailsPage = () => {
         { label: "Branch:", value: "Pune" },
         { label: "Branch Address:", value: "Hijewadi, Pune -431102" },
       ],
+      cardStyle : {
+      flex: "1 1 200px",
+      padding: "20px",
+      backgroundColor: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
+      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)"
+    },
+    headerStyle : {
+      fontSize: "22px",
+      marginBottom: "12px",
+      color: "#333",
+      borderBottom: "2px solid #f0f2f5",
+      paddingBottom: "8px",
+    },
     },
     {
       title: "Other Information",
@@ -72,19 +132,49 @@ const ViewEmployeeDetailsPage = () => {
         { label: "Driving License:", value: "431102" },
         { label: "License Expiry Date:", value: "30/02/0001" },
       ],
+      cardStyle : {
+      flex: "1 1 200px",
+      padding: "20px",
+      backgroundColor: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
+      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)"
+    },
+    headerStyle : {
+      fontSize: "22px",
+      marginBottom: "12px",
+      color: "#333",
+      borderBottom: "2px solid #f0f2f5",
+      paddingBottom: "8px",
+    },
     },
     {
       title: "Educational Details",
       items: [
         { label: "Education:", value: "HDFC564C" },
       ],
+      cardStyle : {
+      flex: "1 1 200px",
+      padding: "20px",
+      backgroundColor: "#ffffff",
+      border: "1px solid #e0e0e0",
+      borderRadius: "12px",
+      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)"
+    },
+    headerStyle : {
+      fontSize: "22px",
+      marginBottom: "12px",
+      color: "#333",
+      borderBottom: "2px solid #f0f2f5",
+      paddingBottom: "8px",
+    },
     },
    
   ];
 
   return (
     <Page>
-      <BackButton>⬅ Back</BackButton>
+      <BackButton>⬅ </BackButton>
       <EmployeeDetailsGrid sections={sections} />
     </Page>
   );

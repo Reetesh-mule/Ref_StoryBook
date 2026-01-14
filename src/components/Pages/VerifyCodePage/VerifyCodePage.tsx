@@ -1,4 +1,4 @@
-import VerifyCodeForm from "../../Molecules/ChangePassword/VerifyCodeForm";
+import Form from "../../Organisms/Form/Form";
 import styled from "styled-components";
 
 const PageWrapper = styled.div`
@@ -12,7 +12,28 @@ const PageWrapper = styled.div`
 const VerifyCodePage = () => {
   return (
     <PageWrapper>
-      <VerifyCodeForm />
+      <Form
+        title="Verify Code"
+        titleStyle={{
+          color: "#333",
+          fontSize: "1.75rem",
+          margin: "0 0 1.5rem 0",
+        }}
+        width={400}
+        fields={[
+          {
+            name: "verifyCodeNumber",
+            type: "number",
+            placeholder: "Enter verification code",
+            grid: { xs: 12 },
+            inputStyle: {},
+          },
+        ]}
+        fieldStyle={{}}
+        primaryButton={{
+          label: "Confirm",
+        }}
+      />{" "}
     </PageWrapper>
   );
 };

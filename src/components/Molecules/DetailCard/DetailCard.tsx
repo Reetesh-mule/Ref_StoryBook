@@ -1,60 +1,66 @@
+import React from "react";
 import Heading from "../../Atoms/Heading/Heading";
-import styled from "styled-components";
+import {
+  Card,
+  Content,
+  Row,
+  EmptyState,
+  SkeletonRow,
+} from "./DetailCard.styles";
+import type { DetailCardProps } from "./DetailCard.types";
 
-export interface DetailItem {
-  label: string;
-  value: string;
-}
-
-interface DetailCardProps {
-  title: string;
-  items: DetailItem[];
-
-  labelSx? : object;
-  valueSx?: object;
-  CardSx? : object;
-  headerSx?: object;
-}
-
-const Card = styled.div`
-  flex: 1 1 260px;
-  padding: 20px;
-  background-color: #fff;
-  border-radius: 12px;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-`;
-
-const Row = styled.p`
-  font-size: 15px;
-  margin-bottom: 8px;
-
-  span.label {
-    font-weight: 600;
-    color: #333;
-  }
-
-  span.value {
-    margin-left: 6px;
-    color: #666;
-  }
-`;
-
-const DetailCard: React.FC<DetailCardProps> = ({ 
-    title, items, CardSx, headerSx, labelSx, valueSx }) => {
+const DetailCard: React.FC<DetailCardProps> = ({
+  title,
+  items,
+  columns = 1,
+  variant = "default",
+  renderItem,
+  isLoading = false,
+  emptyText = "No details available",
+  cardStyle,
+  headerStyle,
+  labelStyle,
+  valueStyle,
+}) => {
   return (
-    <Card style={{
-        ...CardSx,
-    }}>
-      <Heading label={title} variant="h3" sx={{...headerSx}}/>
-      {items.map((item, idx) => (
-        <Row key={idx}>
-          <span className="label" style={{...labelSx}}>{item.label}:</span>
-          <span className="value" style={{...valueSx}}>{item.value}</span>
-        </Row>
-      ))}
+    <Card variant={variant} style={cardStyle}>
+      {title && <Heading label={title} variant="h3" headingStyle={headerStyle}/>}
+
+      {isLoading && (
+        <>
+          {[1, 2, 3].map(i => (
+            <SkeletonRow key={i} />
+          ))}
+        </>
+      )}
+
+      {!isLoading && !items.length && (
+        <EmptyState>{emptyText}</EmptyState>
+      )}
+
+      {!isLoading && items.length > 0 && (
+        <Content columns={columns}>
+          {items.map((item, idx) =>
+            renderItem ? (
+              <React.Fragment key={idx}>
+                {renderItem(item, idx)}
+              </React.Fragment>
+            ) : (
+              <Row key={idx}>
+                <span className="label" style={labelStyle}>
+                  {item.label}:
+                </span>
+                <span className="value" style={valueStyle}>
+                  {item.value}
+                </span>
+              </Row>
+            )
+          )}
+        </Content>
+      )}
     </Card>
   );
 };
 
 export default DetailCard;
+

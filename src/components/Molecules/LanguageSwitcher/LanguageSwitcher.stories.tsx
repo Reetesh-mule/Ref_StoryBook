@@ -1,0 +1,24 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import LanguageSwitcher from "./LanguageSwitcher";
+
+const meta: Meta<typeof LanguageSwitcher> = {
+  title: "Molecules/LanguageSwitcher",
+  component: LanguageSwitcher,
+};
+
+export default meta;
+type Story = StoryObj<typeof LanguageSwitcher>;
+
+export const Default: Story = {
+  args: {
+    current: "EN",
+    options: ["EN", "FR", "DE"],
+  },
+};
+
+export const SingleLanguage: Story = {
+  args: {
+    current: "EN",
+    options: ["EN"],
+  },
+};

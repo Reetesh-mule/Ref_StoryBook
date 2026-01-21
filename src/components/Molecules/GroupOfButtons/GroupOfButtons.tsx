@@ -14,8 +14,8 @@ export interface GroupOfButtonsProps {
   onButtonClick?: (label: string) => void;
 
   /** Style overrides */
-  boxSx?: object;
-  buttonSx?: object;
+  buttonsBoxStyle?:  React.CSSProperties;
+  buttonsStyle?:  React.CSSProperties;
 }
 
 const GroupOfButtons: React.FC<GroupOfButtonsProps> = ({
@@ -24,8 +24,8 @@ const GroupOfButtons: React.FC<GroupOfButtonsProps> = ({
   align = "center",
   disabled = false,
   onButtonClick,
-  boxSx,
-  buttonSx,
+  buttonsBoxStyle,
+  buttonsStyle,
 }) => {
   return (
     <Box
@@ -38,7 +38,7 @@ const GroupOfButtons: React.FC<GroupOfButtonsProps> = ({
         flexDirection: direction,
         flexWrap: "wrap",
         gap: "20px",
-        ...boxSx,
+        ...buttonsBoxStyle,
       }}
     >
       {boxArray.map((item, index) => (
@@ -47,7 +47,7 @@ const GroupOfButtons: React.FC<GroupOfButtonsProps> = ({
           label={item}
           disabled={disabled}
           onClick={() => onButtonClick?.(item)}
-          sx={{
+          buttonStyle={{
             backgroundColor: "#ffffff",
             color: "#000000",
             hoverBg: "#720e9e",
@@ -56,7 +56,7 @@ const GroupOfButtons: React.FC<GroupOfButtonsProps> = ({
             borderRadius: "30px",
             fontSize: "16px",
             fontWeight: "500",
-            ...buttonSx,
+            ...buttonsStyle,
           }}
         />
       ))}

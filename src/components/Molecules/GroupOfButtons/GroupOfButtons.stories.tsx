@@ -12,16 +12,14 @@ export const Default: StoryObj<typeof GroupOfButtons> = {
   args: {
     boxArray: ["FASTEST", "AI INTEGRATION", "QUICK CHAT SUPPORT", "EASY TO USE"],
 
-    boxSx :{
+    buttonsBoxStyle :{
       backgroundColor: "#0066b2",
       padding: "30px ",
     },
 
-    buttonSx :{
+    buttonsStyle :{
       backgroundColor:"#ffffff",
       color:"#000000",
-      hoverBg:"#720e9e",
-      hoverColor:"#ffffff",
     }
   },
 };

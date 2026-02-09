@@ -18,7 +18,6 @@ const Form: React.FC<FormProps> = ({
   headerIconStyle,
   width = "400px",
   fields,
-  fieldStyle,
 
   checkbox,
 
@@ -27,6 +26,7 @@ const Form: React.FC<FormProps> = ({
 
   primaryButton,
   secondaryButton,
+  buttonContainerStyle,
   onSubmit,
   containerStyle,
 }) => {
@@ -44,7 +44,7 @@ const Form: React.FC<FormProps> = ({
 
   const handleSubmit = () => {
     onSubmit?.(formState);
-    primaryButton.onClick?.();
+    primaryButton?.onClick?.();
   };
 
   return (
@@ -62,7 +62,7 @@ const Form: React.FC<FormProps> = ({
         textAlign : "center",
         ...headerIconStyle}}
         />
-      <Heading variant="h5" label={title} headingStyle={{
+      <Heading variant="h5" label={title || ""} headingStyle={{
         textAlign : "center",
         marginBottom : "10px",
         ...titleStyle,
@@ -78,15 +78,15 @@ const Form: React.FC<FormProps> = ({
           <Grid
             key={field.name}
             size={{
-                xs:field.grid?.xs ?? 12,
+                xs:field.grid?.xs,
                 sm:field.grid?.sm,
                 md:field.grid?.md
             }}
           >    
             <FieldRenderer
               field={field}
-              value={formState[field.name]}
-              onChange={(value) => handleChange(field.name, value)}
+              value={formState[field.name || ""] }
+              onChange={(value) => handleChange(field.name || "", value)}
             />
 
           </Grid>
@@ -97,10 +97,12 @@ const Form: React.FC<FormProps> = ({
         <Checkbox label={checkbox.label} name={checkbox.name} />
       )}
         
-      <Button
-        label={primaryButton.label}
+      <Box sx={buttonContainerStyle}>
+        {primaryButton && (
+          <Button
+        label={primaryButton?.label || ""}
         onClick={handleSubmit}
-        fullWidth={primaryButton.fullWidth ?? true}
+        fullWidth={primaryButton?.fullWidth ?? true}
         buttonStyle={{ 
           mt: 3, 
           width: isSmallScreen ? "60%" : "100%",
@@ -121,8 +123,9 @@ const Form: React.FC<FormProps> = ({
                 backgroundColor: "#005bb5",
                 boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.15)"
               },
-          ...primaryButton.buttonStyle }}
+          ...primaryButton?.buttonStyle }}
       />
+        )}
 
       {secondaryButton && (
         <Button
@@ -133,6 +136,7 @@ const Form: React.FC<FormProps> = ({
           sx={{ mt: 1, ...secondaryButton.buttonStyle }}
         />
       )}
+      </Box>
 
       <Box sx={{...hyperLinksContainerStyle}}>
         {hyperLinks?.map((hyperLink)=> {

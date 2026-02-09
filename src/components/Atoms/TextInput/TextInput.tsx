@@ -4,7 +4,7 @@ export interface TextInputProps {
   label?: string;
   name: string;
   id?: string;
-  type?: "text" | "email" | "password" | "number" | "search" | "tel" | "date";
+  type?: "text" | "email" | "password" | "number" | "search" | "tel" | "date" | "file";
 
   placeholder? : string, 
   value?: string | number;
@@ -36,27 +36,55 @@ const TextInput = ({
   style,
   "aria-label": ariaLabel,
 }: TextInputProps) => {
+
+type ForceShrinkType = "date" | "time" | "datetime-local" | "file";
+
+const isForceShrinkType = (type?: string): type is ForceShrinkType => {
+  return ["date", "time", "datetime-local", "file"].includes(type ?? "");
+};
+
+const shouldForceShrink =
+  isForceShrinkType(type) ||
+  Boolean(value) ||
+  Boolean(defaultValue);
+
   return (
-    <TextField
-      id={id ?? name}
-      name={name}
-      label={label}
-      type={type}
-      value={value}
-      defaultValue={defaultValue}
-      placeholder={placeholder}
-      onChange={onChange}
-      required={required}
-      disabled={disabled}
-      error={error}
-      helperText={helperText}
-      fullWidth={fullWidth}
-      aria-label={ariaLabel}
-      style={{
-        fontSize: "16px", 
-        ...style, 
-      }}
-    />
+   <TextField
+  id={id ?? name}
+  name={name}
+  variant="outlined"
+  label={label}
+  type={type}
+  value={value}
+  defaultValue={defaultValue}
+  placeholder={placeholder}
+  onChange={onChange}
+  required={required}
+  disabled={disabled}
+  error={error}
+  helperText={helperText}
+  fullWidth={fullWidth}
+  aria-label={ariaLabel}
+  {...(shouldForceShrink && {
+    slotProps: {
+      inputLabel: {
+        shrink: true,
+      },
+    },
+  })}
+  sx={{
+    "& .MuiInputBase-root": {
+      height: "48px",
+      alignItems: "center",
+    },
+    "& .MuiInputBase-input": {
+      padding: "12px 14px",
+    },
+    fontSize: "16px",
+    ...style,
+  }}
+/>
+
   );
 };
 

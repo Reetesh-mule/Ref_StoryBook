@@ -1,8 +1,9 @@
 import Checkbox from "../../Atoms/Checkbox/Checkbox";
-import RadioGroup from "../../Atoms/RadioGroup/RadioGroup";
 import Switch from "../../Atoms/Switch/Switch";
 import SelectOption from "../../Molecules/SelectOption/SelectOption";
 import InputForm from "../../Molecules/InputField/InputField";
+import TextInput from "../../Atoms/TextInput/TextInput";
+import RadioInputForm from "../../Molecules/RadioInputForm/RadioInputForm";
 
 interface Props {
   field: any;
@@ -17,6 +18,7 @@ const FieldRenderer = ({ field, value, onChange }: Props) => {
         <SelectOption
           label={field.label}
           name={field.name}
+          noValue={field.noValue}
           labelStyleSx={field.labelStyle}
           value={value}
           selectItem={field.options || []}
@@ -37,11 +39,15 @@ const FieldRenderer = ({ field, value, onChange }: Props) => {
 
     case "radio":
       return (
-        <RadioGroup
+        <RadioInputForm
           name={field.label}
+          label={field.label}
+          labelStyleSx={field.labelStyle}
           value={value}
           options={field.options || []}
           onChange={onChange}
+          radioContainerStyle={field.fieldStyle}
+          radioGroupStyle={field.inputFieldStyle}
         />
       );
 
@@ -56,7 +62,10 @@ const FieldRenderer = ({ field, value, onChange }: Props) => {
 
     default:
       return (
-        <InputForm
+       <>
+       {field.label? 
+       (
+         <InputForm
           name={field.name}
           type={field.type ?? "text"}
           label= {field.label}
@@ -66,9 +75,22 @@ const FieldRenderer = ({ field, value, onChange }: Props) => {
           placeholder={field.placeholder}
           disabled={field.disabled}
           onChange={(checked) => onChange(checked)}
-          inputContainerSx={field.fieldStyle}
-          inputFieldSx={field.inputStyle}
+          inputContainerStyle={field.fieldStyle}
+          inputFieldStyle={field.inputStyle}
         />
+       ): (
+        <TextInput 
+          name={field.textInputlabel}
+          label={field.textInputlabel}
+          type={field.type ?? "text"}
+          style={field.inputStyle}
+          placeholder={field.placeholder}
+          disabled={field.disabled}
+          onChange={(checked) => onChange(checked)}
+        />
+       )
+      }
+       </>
       );
   }
 };

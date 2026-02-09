@@ -54,3 +54,12 @@ export const ErrorState: Story = {
     helperText: "Invalid email address",
   },
 };
+
+export const dateType: Story = {
+  args: {
+    label: "Email",
+    name: "email",
+    type: "date",
+    helperText: "Invalid email address",
+  },
+};

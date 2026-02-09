@@ -19,3 +19,28 @@ export const Default: Story = {
     placeholder: "Enter first name",
   },
 };
+
+export const Text1: Story = {
+  args: {
+    inputContainerStyle: {
+      margin: "20px 0px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "normal",
+    },
+    name: "linkedIn",
+    type: "text",
+    label: "LinkedIn URL",
+    labelStyleSx: {
+      width: "100%",
+      display: "block",
+      fontWeight: "none",
+      margin: "0px",
+    },
+    inputFieldStyle: {
+      width: "900px",
+      height: "57px",
+      margin: "0px",
+    },
+  },
+};

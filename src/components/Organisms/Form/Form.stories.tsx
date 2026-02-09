@@ -17,57 +17,70 @@ export const SignIn: StoryObj<typeof Form> = {
     title: "Sign In",
     titleStyle :{},
     width: 400,
-    fields: [
-      {
-        name: "email",
-        textInputlabel: "Email",       
-        type: "email",
-        placeholder: "Enter email",
-        grid: {xs:12},    
+    fields: [{
+      "name": "email",
+      "textInputlabel": "Email",
+      "type": "email",
+      "placeholder": "Enter email",
+
+      "grid": {
+        "xs": 12
+      }
+    }, {
+      "name": "password",
+      "textInputlabel": "Password",
+
+      "labelStyle": {
+        "display": "none"
       },
-      {
-        name: "password",
-        textInputlabel: "Password",
-        labelStyle : {
-          display: "none"
-        },
-        type: "password",
-        placeholder: "Enter password",
-        grid: {xs:12},
-        inputStyle : {
-           
-        }
+
+      "type": "password",
+      "placeholder": "Enter password",
+
+      "grid": {
+        "xs": 12
       },
-    ],
+
+      "inputStyle": {}
+    }],
 
     checkbox : {
-      label : "Remember me",
-      name : "remember me"
+      "label": "Remember me",
+      "name": "remember me"
     },
     fieldStyle : {},
     primaryButton: {
-      label: "Login",
-      fullWidth: true,
-      buttonStyle: {}
-    },
-   hyperLinks : [
-      {
-        label : "Forgot password?",
-        href : "#",
-        target : "_blank",
-        disabled : false,
-        underline : true,
-        hyperLinkStyle : {},
-      },
-      {
-        label : "Don't have an account? Sign up!",
-        href : "#",
-        target : "_blank",
-        disabled : false,
-        underline : true,
-        hyperLinkStyle : {},
+      "label": "Login",
+      "fullWidth": true,
+
+      "buttonStyle": {
+        "height": "50px",
+        "marginBottom": "10px"
       }
-    ],
+    },
+    buttonContainerStyle : {},
+   hyperLinks : [{
+     "label": "Forgot password?",
+     "href": "#",
+     "target": "_blank",
+     "disabled": false,
+     "underline": true,
+
+     "hyperLinkStyle": {
+       "margin": "0px 10px"
+     }
+   }, {
+     "label": "Don't have an account? Sign up!",
+     "href": "#",
+     "target": "_blank",
+     "disabled": false,
+     "underline": true,
+     "hyperLinkStyle": {}
+   }],
+    hyperLinksContainerStyle : {
+      "width": "100%",
+      "display": "flex"
+    }
   },
 };
 
@@ -134,7 +147,7 @@ export const EditEmployee: StoryObj<typeof Form> = {
       { name: "employeeId", label: "Employee ID",type:"text", grid : {xs: 12}, inputStyle : {} },
       { 
         name: "department", 
-        label: "Department",
+        label : "Department",
         type:"select", 
         options : [
           {label :"HR", value :"hr"},

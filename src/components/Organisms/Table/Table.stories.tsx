@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { GridColDef } from '@mui/x-data-grid';
 import ReusableDataGrid from './Table';
-import ResumeDownloadCell from '../../Molecules/ResumeDownloadCell/ResumeDownloadCell';
+import LinkButton from '../../Molecules/LinkButton/LinkButton';
+// import ResumeDownloadCell from '../../Molecules/ResumeDownloadCell/ResumeDownloadCell';
 
 const meta: Meta<typeof ReusableDataGrid> = {
   title: 'Organisms/ReusableDataGrid',
@@ -19,7 +20,7 @@ const columns: GridColDef[] = [
   { field: 'email', headerName: 'Email', width: 250 },
   { field: 'applied_date', headerName: 'Applied Date', width: 250 },
   { field: 'phone', headerName: 'Phone', width: 250 },
-  {field: 'resume', headerName: 'Resume',width: 250, renderCell: (params) => <ResumeDownloadCell url={params.value} />,},
+  {field: 'resume', headerName: 'Resume',width: 250, renderCell: (params) => <LinkButton href={params.value} label="Download Resume"/>,},
 ];
 
 const rows = [
@@ -48,6 +49,15 @@ export const Default: Story = {
     rows,
     columns,
     pageSize: 5,
+    headerStyle : {
+      position : "relative"
+    },
+    tableStyle : {
+       position : "relative"
+    },
+    bodyStyle : {
+       position : "relative"
+    }
   },
 };
 

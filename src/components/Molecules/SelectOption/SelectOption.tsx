@@ -24,7 +24,7 @@ interface SelectOptionProps {
   label?: string;
   name? : string;
   noValue?: string;
-  selectItem: string[] | number[];
+  selectItem: { label: string; value: any }[] | { label: string; value: any }[];
 
   value?: string;
   onChange?: (event: any) => void;
@@ -91,8 +91,8 @@ const SelectOption: React.FC<SelectOptionProps> = ({
           </MenuItem>
 
           {selectItem.map((item) => (
-            <MenuItem key={item} value={item} style={{...menuItemStyle}}>
-              {item}
+            <MenuItem key={item.value} value={item.value} style={{...menuItemStyle}}>
+              {item.label}
             </MenuItem>
           ))}
         </Select>

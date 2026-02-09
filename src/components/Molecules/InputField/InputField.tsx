@@ -25,7 +25,7 @@ export const LableStyle = styled.label`
 `;
 
 export interface InputFormProp {
-  inputContainerSx? : object;
+  inputContainerStyle? : React.CSSProperties;
   label?: string;
   Inputlabel?: string;
   type?: TextInputProps["type"];
@@ -43,12 +43,12 @@ export interface InputFormProp {
   helperText?: string;
   fullWidth?: boolean;
 
-  inputFieldSx?: object;
-  labelStyleSx?: object;
+  inputFieldStyle?: React.CSSProperties;
+  labelStyleSx?: React.CSSProperties;
 }
 
 const InputForm: React.FC<InputFormProp> = ({
-  inputContainerSx,
+  inputContainerStyle,
   label,
   Inputlabel,
   type = "text",
@@ -62,12 +62,12 @@ const InputForm: React.FC<InputFormProp> = ({
   error = false,
   helperText,
   fullWidth = true,
-  inputFieldSx,
+  inputFieldStyle,
   labelStyleSx,
 }) => {
   return (
-    <Grid size={gridXs} style={{ display: "flex", alignItems: "space-around", ...inputContainerSx }}>
-      <FormInput>
+    <Grid size={gridXs} style={{ display: "flex", alignItems: "space-around" }}>
+      <FormInput style={inputContainerStyle}>
         {label && (
           <Label 
           text={label} 
@@ -93,7 +93,7 @@ const InputForm: React.FC<InputFormProp> = ({
           error={error}
           helperText={helperText}
           style={{
-            ...inputFieldSx}}
+            ...inputFieldStyle}}
         />
       </FormInput>
     </Grid>

@@ -10,6 +10,7 @@ export type FieldType =
   | "checkbox"
   | "radio"
   | "switch"
+  | "file"
 
 export interface FieldOption {
   label: string;
@@ -17,14 +18,14 @@ export interface FieldOption {
 }
 
 export interface FormFieldConfig {
-  name: string;
+  name?: string;
   label?: string;
   textInputlabel? : string;
-  labelStyle? : object;
+  labelStyle? : React.CSSProperties;
   type?: FieldType;
   placeholder?: string;
   options? :FieldOption[]; 
-
+  noValue? : string;
   required?: boolean;
   disabled?: boolean;
   showPasswordToggle?: boolean;
@@ -33,7 +34,8 @@ export interface FormFieldConfig {
     sm?: number;
     md?: number;
   };
-  inputStyle?: object;
+  inputStyle?: React.CSSProperties;
+  fieldStyle? : React.CSSProperties;
 }
 
 export interface CheckboxProps {
@@ -43,13 +45,13 @@ export interface CheckboxProps {
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
   required?: boolean;
-  checkboxStyle?: object;
+  checkboxStyle?:  React.CSSProperties;
 }
 export interface FormButtonConfig {
   label: string;
   onClick?: () => void;
   fullWidth?: boolean;
-  buttonStyle?: object;
+  buttonStyle?:  object;
 }
 
 export type LinkTarget = "_self" | "_blank";
@@ -60,33 +62,33 @@ export interface HyperLinkProps {
   target?: LinkTarget;
   disabled?: boolean;
   underline?: boolean;
-  hyperLinkStyle? : object;
+  hyperLinkStyle? :  React.CSSProperties;
 }
 
 export interface FormProps {
-  title: string;
-  titleStyle?: object;
+  title?: string;
+  titleStyle?:  React.CSSProperties;
   subtitle?: string;
-  subtitleStyle?: object;
+  subtitleStyle?:  React.CSSProperties;
 
   headerIcon?: React.ReactNode;
   headerIconStyle? : object;
 
   width?: string | number;
   fields: FormFieldConfig[];
-  fieldStyle? : object;
 
   checkbox? : CheckboxProps;
 
-  primaryButton: FormButtonConfig;
+  primaryButton?: FormButtonConfig;
   secondaryButton?: FormButtonConfig;
+  buttonContainerStyle? : React.CSSProperties;
 
   onSubmit?: (data: Record<string, string>) => void;
 
   hyperLinks?: HyperLinkProps[];
   hyperLinksContainerStyle?: object;
 
-  containerStyle?: {};
+  containerStyle?:  React.CSSProperties;
 }
 
 

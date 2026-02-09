@@ -17,7 +17,11 @@ export const Default: Story = {
   args: {
     label: "Department",
     noValue: "Select Department",
-    selectItem: ["HR", "Engineering", "Marketing"],
+    selectItem: [
+      {label :"HR", value : "hr"},
+      {label : "Engineering", value : "engineering"},
+      {label:"Marketing", value : "marketing"}
+    ],
 
     labelStyleSx : {},
     selectStyle : {},
@@ -28,7 +32,11 @@ export const Default: Story = {
 export const WithoutLabel: Story = {
   args: {
     noValue: "Select Department",
-    selectItem: ["HR", "Engineering", "Marketing"],
+    selectItem: [
+      {label :"HR", value : "hr"},
+      {label : "Engineering", value : "engineering"},
+      {label:"Marketing", value : "marketing"}
+    ],
 
     labelStyleSx : {},
     selectStyle : {},

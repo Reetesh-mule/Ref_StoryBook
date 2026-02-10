@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import DetailCard from "./DetailCard";
 import type { DetailItem } from "./DetailCard.types";
-import Button from "../../Atoms/Button/Button";
-// import Chip from "@mui/material/Chip"; // optional if you use MUI
 
 const meta: Meta<typeof DetailCard> = {
   title: "Molecules/DetailCard",
@@ -60,6 +58,7 @@ export const PersonalInformation: Story = {
       borderBottom: "2px solid #f0f2f5",
       paddingBottom: "8px",
     },
+    rowStyle : {},
     labelStyle : {},
     valueStyle : {},
   },

@@ -3,7 +3,7 @@ import type { TypographyProps } from "@mui/material";
 
 export interface ParagraphProps extends TypographyProps {
   label: string;
-  paragraphStyle? : object;
+  paragraphStyle? : React.CSSProperties;
 }
 
 const Paragraph = ({

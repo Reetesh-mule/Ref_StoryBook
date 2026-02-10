@@ -8,7 +8,7 @@ export interface LabelProps {
   htmlFor?: string;
   required?: boolean;
   disabled?: boolean;
-  labelStyle?: object;
+  labelStyle?: React.CSSProperties;
 }
 
 const Label: React.FC<LabelProps> = ({

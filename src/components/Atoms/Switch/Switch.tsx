@@ -4,7 +4,7 @@ interface SwitchProps {
   label: string;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
-  switchStyle? : object;
+  switchStyle? : React.CSSProperties;
 }
 
 const Switch = ({ label, checked, onChange, switchStyle }: SwitchProps) => {

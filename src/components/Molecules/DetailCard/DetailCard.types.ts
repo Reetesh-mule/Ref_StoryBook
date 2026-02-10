@@ -23,6 +23,7 @@ export interface DetailCardProps {
   emptyText?: string;
 
   cardStyle?: React.CSSProperties;
+  rowStyle? : React.CSSProperties;
   headerStyle?: React.CSSProperties;
   labelStyle?: React.CSSProperties;
   valueStyle?: React.CSSProperties;

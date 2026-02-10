@@ -18,6 +18,7 @@ const DetailCard: React.FC<DetailCardProps> = ({
   isLoading = false,
   emptyText = "No details available",
   cardStyle,
+  rowStyle,
   headerStyle,
   labelStyle,
   valueStyle,
@@ -46,7 +47,7 @@ const DetailCard: React.FC<DetailCardProps> = ({
                 {renderItem(item, idx)}
               </React.Fragment>
             ) : (
-              <Row key={idx}>
+              <Row key={idx} style={rowStyle}>
                 <span className="label" style={labelStyle}>
                   {item.label}:
                 </span>

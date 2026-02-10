@@ -112,7 +112,7 @@ const AppraisalFormPage = () => {
 
           
         ]}
-        fieldStyle={{}}
+        
         primaryButton={{
           label: "+ Add Form",
           buttonStyle : {

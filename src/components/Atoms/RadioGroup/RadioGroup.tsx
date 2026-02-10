@@ -7,7 +7,7 @@ import {
 interface Option {
   label: string;
   value: string;
-  optionStyle? : object;
+  optionStyle? : React.CSSProperties;
 }
 
 interface RadioGroupProps {
@@ -15,7 +15,7 @@ interface RadioGroupProps {
   options: Option[];
   value?: string;
   onChange?: (value: string) => void;
-  radioStyle? : object;
+  radioStyle? : React.CSSProperties;
 }
 
 const RadioGroup = ({ name, options, value, onChange, radioStyle }: RadioGroupProps) => {

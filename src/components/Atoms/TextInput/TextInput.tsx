@@ -4,7 +4,7 @@ export interface TextInputProps {
   label?: string;
   name: string;
   id?: string;
-  type?: "text" | "email" | "password" | "number" | "search" | "tel" | "date" | "file";
+  type?: "text" | "email" | "password" | "number" | "search" | "tel" | "date" | "file" | "time";
 
   placeholder? : string, 
   value?: string | number;
@@ -76,9 +76,11 @@ const shouldForceShrink =
     "& .MuiInputBase-root": {
       height: "48px",
       alignItems: "center",
+      ...style
     },
     "& .MuiInputBase-input": {
       padding: "12px 14px",
+      ...style
     },
     fontSize: "16px",
     ...style,

@@ -44,6 +44,7 @@ const ReusableDataGrid = ({
           '& .MuiDataGrid-columnHeaderTitle': {
             fontWeight: 500,
             fontSize: '1.1rem',
+             ...(headerStyle as object),
           },
           '& .MuiDataGrid-sortIcon': {
             color: '#757575',

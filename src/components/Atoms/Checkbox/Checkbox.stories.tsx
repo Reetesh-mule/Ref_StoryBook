@@ -14,7 +14,10 @@ export const Default: Story = {
   args: {
     label: "Accept terms",
     name : "terms",
-    checkboxStyle : {},
+    checkboxStyle : {
+      "colour": "red",
+      "fontsize": "16px"
+    },
     checked : false,
     disabled : false,
     required : true,

@@ -27,13 +27,13 @@ export const Primary: Story = {
 
 export const Playground: Story = {
   args: {
-    label: "Edit Me",
+    label: "Edit Me ",
     buttonStyle: {
-      fontSize: "16px",
-      fontWeight: 600,
-      borderRadius: "8px",
-      px: 4,
-      py: 1.5,
+      "fontSize": "16px",
+      "borderRadius": "8px",
+      "px": 4,
+      "py": 1.5,
+      " fontWeight":600,
     },
   },
 };

@@ -3,7 +3,7 @@ import Heading from "../../Atoms/Heading/Heading";
 import Paragraph from "../../Atoms/Paragraph/Paragraph";
 import Image from "../../Atoms/Images/Image";
 import Link from "../../Atoms/Link/Link";
-import FeatureList from "../../Molecules/FeatureList/FeatureList";
+// import FeatureList from "../../Molecules/FeatureList/FeatureList";
 import type { SectionBlockProps } from "./PerformanceMangmentypes";
 
 const SectionBlock = ({
@@ -66,12 +66,12 @@ const SectionBlock = ({
             }}
           />
 
-          <FeatureList
+          {/* <FeatureList
             items={features}
             gap={1.5}
             iconVariant="success"
             textVariant="body1"
-          />
+          /> */}
 
           <Box mt={3}>
             <Link

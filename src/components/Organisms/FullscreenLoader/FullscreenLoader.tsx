@@ -1,4 +1,4 @@
-import LoadingIndicator from "../../Molecules/LoadingIndicator/LoadingIndicator";
+// import LoadingIndicator from "../../Molecules/LoadingIndicator/LoadingIndicator";
 import styled from "styled-components";
 
 const Screen = styled.div`
@@ -11,7 +11,7 @@ const Screen = styled.div`
 const FullscreenLoader = () => {
   return (
     <Screen>
-      <LoadingIndicator />
+      {/* <LoadingIndicator /> */}
     </Screen>
   );
 };

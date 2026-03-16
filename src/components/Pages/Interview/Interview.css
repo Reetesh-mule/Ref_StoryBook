@@ -1,0 +1,141 @@
+/* ---------------- ROOT VARIABLES ---------------- */
+
+:root {
+  --primary-color: #1976d2;
+  --secondary-color: #757575;
+  --background-color: #f0f2f5;
+
+  --card-background-color: #ffffff;
+  --card-border-radius: 12px;
+  --card-box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --card-padding: 24px;
+}
+
+/* ---------------- GLOBAL RESET ---------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: 'Sofia-Pro', 'Campton', 'Helvetica', 'Arial', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: rgb(22, 24, 47);
+  background-color: var(--background-color);
+}
+
+/* ---------------- PAGE CONTAINER ---------------- */
+
+.interview-container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* ---------------- TITLE ---------------- */
+
+.interview-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* ---------------- SUBTITLE ---------------- */
+
+.interview-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  margin-bottom: 40px;
+}
+
+/* ---------------- JOB GRID ---------------- */
+
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* ---------------- JOB CARD ---------------- */
+
+.job-card {
+  background: var(--card-background-color);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-box-shadow);
+  padding: var(--card-padding);
+  text-align: left;
+  cursor: pointer;
+
+  transition: 
+    box-shadow 0.3s ease-in-out,
+    transform 0.2s ease;
+}
+
+/* Hover effect */
+
+.job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* ---------------- JOB TEXT ---------------- */
+
+.job-id {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 6px;
+}
+
+.job-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 6px 0 10px 0;
+}
+
+.job-desc {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* ---------------- READ MORE ---------------- */
+
+.read-more {
+  color: var(--primary-color);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 992px) {
+
+  .job-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .job-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

@@ -1,0 +1,71 @@
+/* PAGE BACKGROUND */
+
+.recruitment-page{
+  padding:30px;
+  background:#f0f2f5;
+  min-height:100vh;
+}
+
+
+/* CREATE BUTTON */
+
+.recruitment-page .MuiButton-contained{
+  background:#1976d2 !important;
+  text-transform:none;
+  font-size:14px;
+  font-weight:500;
+}
+
+.recruitment-page .MuiButton-contained:hover{
+  background:#155a9c !important;
+}
+
+
+/* TABLE CARD */
+
+.recruitment-table-wrapper{
+  background:#ffffff;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0px 4px 10px rgba(0,0,0,0.08);
+}
+
+
+/* DATAGRID HEADER */
+
+.recruitment-table-wrapper .MuiDataGrid-columnHeaders{
+  background-color:#5b8bd9 !important;
+  color:white !important;
+  font-weight:600;
+}
+
+
+/* DATAGRID ROWS */
+
+.recruitment-table-wrapper .MuiDataGrid-row{
+  font-size:13px;
+}
+
+
+/* DATAGRID CELL */
+
+.recruitment-table-wrapper .MuiDataGrid-cell{
+  font-size:13px;
+}
+
+
+/* UPDATE BUTTON */
+
+.recruitment-table-wrapper .MuiButton-contained{
+  background:#1976d2 !important;
+  font-size:12px;
+}
+
+
+/* DELETE BUTTON */
+
+.recruitment-table-wrapper .MuiButton-outlined{
+  border-color:#9c27b0 !important;
+  color:#9c27b0 !important;
+  font-size:12px;
+}

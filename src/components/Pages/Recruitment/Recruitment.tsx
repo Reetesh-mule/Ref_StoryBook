@@ -1,4 +1,4 @@
-
+import "./Recruitment.css";
 import ReusableDataGrid from "../../Organisms/Table/Table";
 import { Button, Stack } from "@mui/material";
 
@@ -16,7 +16,6 @@ interface RecruitmentProps {
 }
 
 const Recruitment = ({ rows = [] }: RecruitmentProps) => {
-
   const formattedRows = rows.map((row) => ({
     id: row.Recruitment_ID,
     ...row,
@@ -47,18 +46,16 @@ const Recruitment = ({ rows = [] }: RecruitmentProps) => {
   ];
 
   return (
-    <div>
-
+    <div className="recruitment-page">
       {/* Button */}
       <Stack direction="row" justifyContent="center" sx={{ mb: 3 }}>
-        <Button variant="contained">
-          CREATE NEW RECRUITMENT
-        </Button>
+        <Button variant="contained">CREATE NEW RECRUITMENT</Button>
       </Stack>
 
       {/* Table */}
-      <ReusableDataGrid rows={formattedRows} columns={columns} />
-
+      <div className="recruitment-table-wrapper">
+        <ReusableDataGrid rows={formattedRows} columns={columns} />
+      </div>
     </div>
   );
 };
